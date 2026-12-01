@@ -1,4 +1,4 @@
-# Lab 3: AI Agent Sandboxing, Cryptographic Governance & Digital Forensics
+# Lab 8: AI Agent Sandboxing, Cryptographic Governance & Digital Forensics
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Kali%20Linux-green.svg)](https://www.kali.org/)
