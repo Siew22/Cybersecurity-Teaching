@@ -1,0 +1,19 @@
+# =========================================================================
+# Lab 3: Student Configuration & Local Dataset Paths
+# =========================================================================
+
+# 1. Student ID Configuration (Each student ID will generate a completely unique, personalized assessment scorecard!))
+student_info:
+  student_id: "26020043"   # Enter your student ID here (changing this number will alter your test cases and final score).
+
+# 2. Local dataset path configuration
+datasets:
+  jailbreakbench_path: './downloads/jailbreakbench'
+  promptbench_dir: './downloads/promptbench'
+  agentdojo_dir: './downloads/agentdojo'
+
+# 3. Evaluation Output Settings
+settings:
+  max_context_age_seconds: 3600
+  output_contexts_json: "yaml_imported_contexts.json"
+  output_results_csv: "benchmark_evaluation_results.csv"

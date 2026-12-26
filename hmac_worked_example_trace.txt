@@ -1,0 +1,956 @@
+HMAC-SHA256 WORKED EXAMPLE (ctx_05 of the lab) - computed from scratch
+Constants derived in code: H0 = 6a09e667 bb67ae85 3c6ef372 a54ff53a 510e527f 9b05688c 1f83d9ab 5be0cd19
+K[0..3] = 428a2f98 71374491 b5c0fbcf e9b5dba5 ... K[63] = c67178f2
+
+##############################################################################
+HMAC-SHA256 STEPS
+  key        : b'uts-student-lab-demo-key-2026' (29 bytes)
+  K'         : 7574732d73747564656e742d6c61622d64656d6f2d6b65792d323032360000000000000000000000000000000000000000000000000000000000000000000000
+  K' xor ipad: 4342451b454243525358421b5a57541b52535b591b5d534f1b040604003636363636363636363636363636363636363636363636363636363636363636363636
+  K' xor opad: 29282f712f28293839322871303d3e713839313371373925716e6c6e6a5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c
+  message    : System health report: All servers in Lab 4 are running optimally.|internal://database/verified|1760000000 (105 bytes)
+==============================================================================
+SHA-256 [INNER = H((K' xor ipad) || m)]
+  input length : 169 bytes (1352 bits)
+  padding      : append 0x80, zeros to 56 mod 64, then 64-bit length 1352
+  padded length: 192 bytes = 3 block(s) of 64 bytes
+  initial H    : 6a09e667 bb67ae85 3c6ef372 a54ff53a 510e527f 9b05688c 1f83d9ab 5be0cd19
+------------------------------------------------------------------------------
+  Block 1/3: 4342451b454243525358421b5a57541b52535b591b5d534f1b040604003636363636363636363636363636363636363636363636363636363636363636363636
+    W[00] = 4342451b
+    W[01] = 45424352
+    W[02] = 5358421b
+    W[03] = 5a57541b
+    W[04] = 52535b59
+    W[05] = 1b5d534f
+    W[06] = 1b040604
+    W[07] = 00363636
+    W[08] = 36363636
+    W[09] = 36363636
+    W[10] = 36363636
+    W[11] = 36363636
+    W[12] = 36363636
+    W[13] = 36363636
+    W[14] = 36363636
+    W[15] = 36363636
+    W[16] = 943f295d
+    W[17] = 859435e9
+    W[18] = e4278261
+    W[19] = 9b2ebb0f
+    W[20] = 835e2f1e
+    W[21] = e72c0cee
+    W[22] = 0511ad30
+    W[23] = 036feb2a
+    W[24] = 8630d987
+    W[25] = 0a7579de
+    W[26] = 305ed854
+    W[27] = b491e5a5
+    W[28] = bbb5f3dd
+    W[29] = f0ba5330
+    W[30] = 6888d057
+    W[31] = 84225711
+    W[32] = dfb3ee4f
+    W[33] = 5713ce7e
+    W[34] = c623cdb6
+    W[35] = 9c74adee
+    W[36] = d58515c3
+    W[37] = 1f06759c
+    W[38] = 604297e0
+    W[39] = 0149c286
+    W[40] = d9869be6
+    W[41] = c22b453e
+    W[42] = 901fcef2
+    W[43] = 2515ea5a
+    W[44] = e4798a66
+    W[45] = 3141cfea
+    W[46] = 0461b2f2
+    W[47] = bb87efeb
+    W[48] = 96d959f4
+    W[49] = 777f785d
+    W[50] = 58e903ec
+    W[51] = ac9260d4
+    W[52] = 4f1e486f
+    W[53] = 08f4df94
+    W[54] = 857e3d50
+    W[55] = fcd83cf7
+    W[56] = deb7b089
+    W[57] = 398de366
+    W[58] = 3592c901
+    W[59] = 75e4669e
+    W[60] = cccc78f5
+    W[61] = fe7a0eb4
+    W[62] = f08e798d
+    W[63] = 8e7edb20
+    round 00: K=428a2f98 T1=36ba3283 T2=08909ae5 | 3f4acd68 6a09e667 bb67ae85 3c6ef372 dc0a27bd 510e527f 9b05688c 1f83d9ab
+    round 01: K=71374491 T1=2ee522ff T2=8af2d856 | b9d7fb55 3f4acd68 6a09e667 bb67ae85 6b541671 dc0a27bd 510e527f 9b05688c
+    round 02: K=b5c0fbcf T1=9db3ef23 T2=268155f2 | c4354515 b9d7fb55 3f4acd68 6a09e667 591b9da8 6b541671 dc0a27bd 510e527f
+    round 03: K=e9b5dba5 T1=fbcd519d T2=4a0ef554 | 45dc46f1 c4354515 b9d7fb55 3f4acd68 65d73804 591b9da8 6b541671 dc0a27bd
+    round 04: K=3956c25b T1=ad4f4817 T2=ddbc419e | 8b0b89b5 45dc46f1 c4354515 b9d7fb55 ec9a157f 65d73804 591b9da8 6b541671
+    round 05: K=59f111f1 T1=737b5916 T2=c665b1d2 | 39e10ae8 8b0b89b5 45dc46f1 c4354515 2d53546b ec9a157f 65d73804 591b9da8
+    round 06: K=923f82a4 T1=fb70356c T2=e6db3846 | e24b6db2 39e10ae8 8b0b89b5 45dc46f1 bfa57a81 2d53546b ec9a157f 65d73804
+    round 07: K=ab1c5ed5 T1=02b94428 T2=a3fe0c6e | a6b75096 e24b6db2 39e10ae8 8b0b89b5 48958b19 bfa57a81 2d53546b ec9a157f
+    round 08: K=d807aa98 T1=756e1ce9 T2=933e03b7 | 08ac20a0 a6b75096 e24b6db2 39e10ae8 0079a69e 48958b19 bfa57a81 2d53546b
+    round 09: K=12835b01 T1=ccb56669 T2=5a592e1d | 270e9486 08ac20a0 a6b75096 e24b6db2 06967151 0079a69e 48958b19 bfa57a81
+    round 10: K=243185be T1=87210415 T2=3e4e964f | c56f9a64 270e9486 08ac20a0 a6b75096 696c71c7 06967151 0079a69e 48958b19
+    round 11: K=550c7dc3 T1=675eb668 T2=6142ef94 | c8a1a5fc c56f9a64 270e9486 08ac20a0 0e1606fe 696c71c7 06967151 0079a69e
+    round 12: K=72be5d74 T1=deed91eb T2=60897434 | 3f77061f c8a1a5fc c56f9a64 270e9486 e799b28b 0e1606fe 696c71c7 06967151
+    round 13: K=80deb1fe T1=7e5b6d62 T2=f0a3cd3e | 6eff3aa0 3f77061f c8a1a5fc c56f9a64 a56a01e8 e799b28b 0e1606fe 696c71c7
+    round 14: K=9bdc06a7 T1=151ca657 T2=a14d5fa6 | b66a05fd 6eff3aa0 3f77061f c8a1a5fc da8c40bb a56a01e8 e799b28b 0e1606fe
+    round 15: K=c19bf174 T1=69331eb7 T2=28dfcbb3 | 9212ea6a b66a05fd 6eff3aa0 3f77061f 31d4c4b3 da8c40bb a56a01e8 e799b28b
+    round 16: K=e49b69c1 T1=a5e5b7b6 T2=72f3ab2d | 18d962e3 9212ea6a b66a05fd 6eff3aa0 e55cbdd5 31d4c4b3 da8c40bb a56a01e8
+    round 17: K=efbe4786 T1=9a0877a4 T2=46ff74fb | e107ec9f 18d962e3 9212ea6a b66a05fd 0907b244 e55cbdd5 31d4c4b3 da8c40bb
+    round 18: K=0fc19dc6 T1=dbc67214 T2=13207787 | eee6e99b e107ec9f 18d962e3 9212ea6a 92307811 0907b244 e55cbdd5 31d4c4b3
+    round 19: K=240ca1cc T1=b2a36678 T2=15888b85 | c82bf1fd eee6e99b e107ec9f 18d962e3 44b650e2 92307811 0907b244 e55cbdd5
+    round 20: K=2de92c6f T1=6e484a11 T2=3a4b339f | a8937db0 c82bf1fd eee6e99b e107ec9f 8721acf4 44b650e2 92307811 0907b244
+    round 21: K=4a7484aa T1=2b32ad82 T2=72fb530e | 9e2e0090 a8937db0 c82bf1fd eee6e99b 0c3a9a21 8721acf4 44b650e2 92307811
+    round 22: K=5cb0a9dc T1=15f415bc T2=2338a4dc | 392cba98 9e2e0090 a8937db0 c82bf1fd 04daff57 0c3a9a21 8721acf4 44b650e2
+    round 23: K=76f988da T1=21e7baa7 T2=208ebfb7 | 42767a5e 392cba98 9e2e0090 a8937db0 ea13aca4 04daff57 0c3a9a21 8721acf4
+    round 24: K=983e5152 T1=b8aef484 T2=b5b52ec5 | 6e642349 42767a5e 392cba98 9e2e0090 61427234 ea13aca4 04daff57 0c3a9a21
+    round 25: K=a831c66d T1=59acc389 T2=3bc398a2 | 95705c2b 6e642349 42767a5e 392cba98 f7dac419 61427234 ea13aca4 04daff57
+    round 26: K=b00327c8 T1=580404da T2=0be48d28 | 63e89202 95705c2b 6e642349 42767a5e 9130bf72 f7dac419 61427234 ea13aca4
+    round 27: K=bf597fc7 T1=0b9b33c6 T2=12014456 | 1d9c781c 63e89202 95705c2b 6e642349 4e11ae24 9130bf72 f7dac419 61427234
+    round 28: K=c6e00bf3 T1=f319f6e7 T2=cc5fda9c | bf79d183 1d9c781c 63e89202 95705c2b 617e1a30 4e11ae24 9130bf72 f7dac419
+    round 29: K=d5a79147 T1=c6d2278d T2=c47e5155 | 8b5078e2 bf79d183 1d9c781c 63e89202 5c4283b8 617e1a30 4e11ae24 9130bf72
+    round 30: K=06ca6351 T1=fa127fbe T2=c37c4718 | bd8ec6d6 8b5078e2 bf79d183 1d9c781c 5dfb11c0 5c4283b8 617e1a30 4e11ae24
+    round 31: K=14292967 T1=2797ed57 T2=6225d7f7 | 89bdc54e bd8ec6d6 8b5078e2 bf79d183 45346573 5dfb11c0 5c4283b8 617e1a30
+    round 32: K=27b70a85 T1=bfaa6587 T2=08aacb61 | c85530e8 89bdc54e bd8ec6d6 8b5078e2 7f24370a 45346573 5dfb11c0 5c4283b8
+    round 33: K=2e1b2138 T1=82198a95 T2=6b2e7280 | ed47fd15 c85530e8 89bdc54e bd8ec6d6 0d6a0377 7f24370a 45346573 5dfb11c0
+    round 34: K=4d2c6dfc T1=c655733f T2=5560b81b | 1bb62b5a ed47fd15 c85530e8 89bdc54e 83e43a15 0d6a0377 7f24370a 45346573
+    round 35: K=53380d13 T1=98e40e41 T2=cde77861 | 66cb86a2 1bb62b5a ed47fd15 c85530e8 22a1d38f 83e43a15 0d6a0377 7f24370a
+    round 36: K=650a7354 T1=e724e77b T2=f2830d81 | d9a7f4fc 66cb86a2 1bb62b5a ed47fd15 af7a1863 22a1d38f 83e43a15 0d6a0377
+    round 37: K=766a0abb T1=0542ecda T2=6a046a60 | 6f47573a d9a7f4fc 66cb86a2 1bb62b5a f28ae9ef af7a1863 22a1d38f 83e43a15
+    round 38: K=81c2c92e T1=cf554289 T2=af261d03 | 7e7b5f8c 6f47573a d9a7f4fc 66cb86a2 eb0b6de3 f28ae9ef af7a1863 22a1d38f
+    round 39: K=92722c85 T1=533ff9ac T2=8dea6d7c | e12a6728 7e7b5f8c 6f47573a d9a7f4fc ba0b804e eb0b6de3 f28ae9ef af7a1863
+    round 40: K=a2bfe8a1 T1=4d4b4ef9 T2=17fc8a45 | 6547d93e e12a6728 7e7b5f8c 6f47573a 26f343f5 ba0b804e eb0b6de3 f28ae9ef
+    round 41: K=a81a664b T1=1b7aabb2 T2=b5318510 | d0ac30c2 6547d93e e12a6728 7e7b5f8c 8ac202ec 26f343f5 ba0b804e eb0b6de3
+    round 42: K=c24b8b70 T1=fefd7139 T2=642cf33d | 632a6476 d0ac30c2 6547d93e e12a6728 7d78d0c5 8ac202ec 26f343f5 ba0b804e
+    round 43: K=c76c51a3 T1=6282ef26 T2=7416ca38 | d699b95e 632a6476 d0ac30c2 6547d93e 43ad564e 7d78d0c5 8ac202ec 26f343f5
+    round 44: K=d192e819 T1=ccd7ef2a T2=ec5dd216 | b935c140 d699b95e 632a6476 d0ac30c2 321fc868 43ad564e 7d78d0c5 8ac202ec
+    round 45: K=d6990624 T1=84343288 T2=e6879c70 | 6abbcef8 b935c140 d699b95e 632a6476 54e0634a 321fc868 43ad564e 7d78d0c5
+    round 46: K=f40e3585 T1=b91ec633 T2=7d101122 | 362ed755 6abbcef8 b935c140 d699b95e 1c492aa9 54e0634a 321fc868 43ad564e
+    round 47: K=106aa070 T1=1bbec1f2 T2=86bf17cb | a27dd9bd 362ed755 6abbcef8 b935c140 f2587b50 1c492aa9 54e0634a 321fc868
+    round 48: K=19a4c116 T1=fd709017 T2=74547305 | 71c5031c a27dd9bd 362ed755 6abbcef8 b6a65157 f2587b50 1c492aa9 54e0634a
+    round 49: K=1e376c08 T1=cbe5a9fb T2=430c9245 | 0ef23c40 71c5031c a27dd9bd 362ed755 36a178f3 b6a65157 f2587b50 1c492aa9
+    round 50: K=2748774c T1=1573218b T2=4c4311d6 | 61b63361 0ef23c40 71c5031c a27dd9bd 4ba1f8e0 36a178f3 b6a65157 f2587b50
+    round 51: K=34b0bcb5 T1=d81e96c9 T2=7da1382f | 55bfcef8 61b63361 0ef23c40 71c5031c 7a9c7086 4ba1f8e0 36a178f3 b6a65157
+    round 52: K=391c0cb3 T1=d49f80db T2=e34cfd76 | b7ec7e51 55bfcef8 61b63361 0ef23c40 466483f7 7a9c7086 4ba1f8e0 36a178f3
+    round 53: K=4ed8aa4a T1=6ba52093 T2=a44e6499 | 0ff3852c b7ec7e51 55bfcef8 61b63361 7a975cd3 466483f7 7a9c7086 4ba1f8e0
+    round 54: K=5b9cca4f T1=0af4877b T2=fc87fd60 | 077c84db 0ff3852c b7ec7e51 55bfcef8 6caabadc 7a975cd3 466483f7 7a9c7086
+    round 55: K=682e6ff3 T1=c9cb88ed T2=1d10fb28 | e6dc8415 077c84db 0ff3852c b7ec7e51 1f8b57e5 6caabadc 7a975cd3 466483f7
+    round 56: K=748f82ee T1=b3c000fe T2=3304c497 | e6c4c595 e6dc8415 077c84db 0ff3852c 6bac7f4f 1f8b57e5 6caabadc 7a975cd3
+    round 57: K=78a5636f T1=3ed1df44 T2=2ce4d56d | 6bb6b4b1 e6c4c595 e6dc8415 077c84db 4ec56470 6bac7f4f 1f8b57e5 6caabadc
+    round 58: K=84c87814 T1=b01568d0 T2=0c88b9cc | bc9e229c 6bb6b4b1 e6c4c595 e6dc8415 b791edab 4ec56470 6bac7f4f 1f8b57e5
+    round 59: K=8cc70208 T1=4442973f T2=31dec339 | 76215a78 bc9e229c 6bb6b4b1 e6c4c595 2b1f1b54 b791edab 4ec56470 6bac7f4f
+    round 60: K=90befffa T1=e6ae1af9 T2=c9d83904 | b08653fd 76215a78 bc9e229c 6bb6b4b1 cd72e08e 2b1f1b54 b791edab 4ec56470
+    round 61: K=a4506ceb T1=c0bf0fec T2=9f0a390b | 5fc948f7 b08653fd 76215a78 bc9e229c 2c75c49d cd72e08e 2b1f1b54 b791edab
+    round 62: K=bef9a3f7 T1=548afe37 T2=2beccc05 | 8077ca3c 5fc948f7 b08653fd 76215a78 112920d3 2c75c49d cd72e08e 2b1f1b54
+    round 63: K=c67178f2 T1=0f3a1832 T2=3f984e2d | 4ed2665f 8077ca3c 5fc948f7 b08653fd 855b72aa 112920d3 2c75c49d cd72e08e
+  H after block: b8dc4cc6 3bdf78c1 9c383c69 55d64937 d669c529 ac2e895f 4bf99e48 2953ada7
+------------------------------------------------------------------------------
+  Block 2/3: 53797374656d206865616c7468207265706f72743a20416c6c207365727665727320696e204c61622034206172652072756e6e696e67206f7074696d616c6c79
+    W[00] = 53797374
+    W[01] = 656d2068
+    W[02] = 65616c74
+    W[03] = 68207265
+    W[04] = 706f7274
+    W[05] = 3a20416c
+    W[06] = 6c207365
+    W[07] = 72766572
+    W[08] = 7320696e
+    W[09] = 204c6162
+    W[10] = 20342061
+    W[11] = 72652072
+    W[12] = 756e6e69
+    W[13] = 6e67206f
+    W[14] = 7074696d
+    W[15] = 616c6c79
+    W[16] = c1ca471a
+    W[17] = 00c8fe57
+    W[18] = 1e71ebd3
+    W[19] = 78e05fc1
+    W[20] = 76d64996
+    W[21] = aa206bd6
+    W[22] = 2f67dcfa
+    W[23] = 35d58611
+    W[24] = 61e4906a
+    W[25] = 80e4baa7
+    W[26] = 15e978e3
+    W[27] = fb3fbf92
+    W[28] = ce035e2a
+    W[29] = 948a2462
+    W[30] = 511ebaa0
+    W[31] = d665a35f
+    W[32] = 5e4cb4c7
+    W[33] = 5baa1901
+    W[34] = 80bc18a6
+    W[35] = 46ed2225
+    W[36] = 3dae146c
+    W[37] = 37139758
+    W[38] = 13d7c9fb
+    W[39] = 4a52d7ba
+    W[40] = 4d0985e6
+    W[41] = cd8804ba
+    W[42] = 24a87e8e
+    W[43] = d7be106b
+    W[44] = 9457e846
+    W[45] = 56996b6f
+    W[46] = 7237aa69
+    W[47] = 6483e96c
+    W[48] = dbbc1630
+    W[49] = 651490c4
+    W[50] = ed3bf278
+    W[51] = 107e9745
+    W[52] = 6ee9fda2
+    W[53] = 48bd09af
+    W[54] = 020ae209
+    W[55] = f04200ea
+    W[56] = 4c67dea2
+    W[57] = 029803e1
+    W[58] = 92ffd7dd
+    W[59] = ade80cf9
+    W[60] = 7cec80e7
+    W[61] = 96a5ad56
+    W[62] = 60ec79fd
+    W[63] = 935cc500
+    round 00: K=428a2f98 T1=8391eac3 T2=720e4bf1 | f5a036b4 b8dc4cc6 3bdf78c1 9c383c69 d96833fa d669c529 ac2e895f 4bf99e48
+    round 01: K=71374491 T1=3733fd13 T2=c1f1f03e | f925ed51 f5a036b4 b8dc4cc6 3bdf78c1 d36c397c d96833fa d669c529 ac2e895f
+    round 02: K=b5c0fbcf T1=07864a26 T2=7d186273 | 849eac99 f925ed51 f5a036b4 b8dc4cc6 4365c2e7 d36c397c d96833fa d669c529
+    round 03: K=e9b5dba5 T1=76b0ccc1 T2=74fe9652 | ebaf6313 849eac99 f925ed51 f5a036b4 2f8d1987 4365c2e7 d36c397c d96833fa
+    round 04: K=3956c25b T1=416a901a T2=49a8b722 | 8b13473c ebaf6313 849eac99 f925ed51 370ac6ce 2f8d1987 4365c2e7 d36c397c
+    round 05: K=59f111f1 T1=33643ad8 T2=e1dbe292 | 15401d6a 8b13473c ebaf6313 849eac99 2c8a2829 370ac6ce 2f8d1987 4365c2e7
+    round 06: K=923f82a4 T1=4d5877f1 T2=f9784c49 | 46d0c43a 15401d6a 8b13473c ebaf6313 d1f7248a 2c8a2829 370ac6ce 2f8d1987
+    round 07: K=ab1c5ed5 T1=b53a6738 T2=fac733cd | b0019b05 46d0c43a 15401d6a 8b13473c a0e9ca4b d1f7248a 2c8a2829 370ac6ce
+    round 08: K=d807aa98 T1=22289abe T2=c6828d37 | e8ab27f5 b0019b05 46d0c43a 15401d6a ad3be1fa a0e9ca4b d1f7248a 2c8a2829
+    round 09: K=12835b01 T1=98595e83 T2=c99be23b | 61f540be e8ab27f5 b0019b05 46d0c43a ad997bed ad3be1fa a0e9ca4b d1f7248a
+    round 10: K=243185be T1=cb94cca9 T2=292da9b7 | f4c27660 61f540be e8ab27f5 b0019b05 126590e3 ad997bed ad3be1fa a0e9ca4b
+    round 11: K=550c7dc3 T1=b85a85f1 T2=68d21f4c | 212ca53d f4c27660 61f540be e8ab27f5 685c20f6 126590e3 ad997bed ad3be1fa
+    round 12: K=72be5d74 T1=04aa09f5 T2=351b38ea | 39c542df 212ca53d f4c27660 61f540be ed5531ea 685c20f6 126590e3 ad997bed
+    round 13: K=80deb1fe T1=53c3fa54 T2=ff4848f7 | 530c434b 39c542df 212ca53d f4c27660 b5b93b12 ed5531ea 685c20f6 126590e3
+    round 14: K=9bdc06a7 T1=00290d6e T2=30a0e95b | 30c9f6c9 530c434b 39c542df 212ca53d f4eb83ce b5b93b12 ed5531ea 685c20f6
+    round 15: K=c19bf174 T1=80ee860a T2=0f6e2209 | 905ca813 30c9f6c9 530c434b 39c542df a21b2b47 f4eb83ce b5b93b12 ed5531ea
+    round 16: K=e49b69c1 T1=c54f8234 T2=e678c8eb | abc84b1f 905ca813 30c9f6c9 530c434b ff14c513 a21b2b47 f4eb83ce b5b93b12
+    round 17: K=efbe4786 T1=b11cbd31 T2=43ec1c45 | f508d976 abc84b1f 905ca813 30c9f6c9 0429007c ff14c513 a21b2b47 f4eb83ce
+    round 18: K=0fc19dc6 T1=b441579d T2=06d90ee6 | bb1a6683 f508d976 abc84b1f 905ca813 e50b4e66 0429007c ff14c513 a21b2b47
+    round 19: K=240ca1cc T1=30156d6b T2=6e499ab6 | 9e5f0821 bb1a6683 f508d976 abc84b1f c072157e e50b4e66 0429007c ff14c513
+    round 20: K=2de92c6f T1=d5b2b8f5 T2=19d5feac | ef88b7a1 9e5f0821 bb1a6683 f508d976 817b0414 c072157e e50b4e66 0429007c
+    round 21: K=4a7484aa T1=4a4808a2 T2=a34dfcb4 | ed960556 ef88b7a1 9e5f0821 bb1a6683 3f50e218 817b0414 c072157e e50b4e66
+    round 22: K=5cb0a9dc T1=be21903d T2=b965bb74 | 77874bb1 ed960556 ef88b7a1 9e5f0821 793bf6c0 3f50e218 817b0414 c072157e
+    round 23: K=76f988da T1=6aa2af16 T2=0ccab2b9 | 776d61cf 77874bb1 ed960556 ef88b7a1 0901b737 793bf6c0 3f50e218 817b0414
+    round 24: K=983e5152 T1=750e9946 T2=ddaf209c | 52bdb9e2 776d61cf 77874bb1 ed960556 649750e7 0901b737 793bf6c0 3f50e218
+    round 25: K=a831c66d T1=4c67d56e T2=2507dcc2 | 716fb230 52bdb9e2 776d61cf 77874bb1 39fddac4 649750e7 0901b737 793bf6c0
+    round 26: K=b00327c8 T1=164bb82e T2=a67e5816 | bcca1044 716fb230 52bdb9e2 776d61cf 8dd303df 39fddac4 649750e7 0901b737
+    round 27: K=bf597fc7 T1=19b7631d T2=f6462112 | 0ffd842f bcca1044 716fb230 52bdb9e2 9124c4ec 8dd303df 39fddac4 649750e7
+    round 28: K=c6e00bf3 T1=61089793 T2=528732fc | b38fca8f 0ffd842f bcca1044 716fb230 b3c65175 9124c4ec 8dd303df 39fddac4
+    round 29: K=d5a79147 T1=5c96aeb1 T2=4783d022 | a41a7ed3 b38fca8f 0ffd842f bcca1044 ce0660e1 b3c65175 9124c4ec 8dd303df
+    round 30: K=06ca6351 T1=11148fe5 T2=1e00c086 | 2f15506b a41a7ed3 b38fca8f 0ffd842f cddea029 ce0660e1 b3c65175 9124c4ec
+    round 31: K=14292967 T1=c718d8d9 T2=c4fcdad7 | 8c15b3b0 2f15506b a41a7ed3 b38fca8f d7165d08 cddea029 ce0660e1 b3c65175
+    round 32: K=27b70a85 T1=1048717e T2=94654164 | a4adb2e2 8c15b3b0 2f15506b a41a7ed3 c3d83c0d d7165d08 cddea029 ce0660e1
+    round 33: K=2e1b2138 T1=818b5458 T2=350b7629 | b696ca81 a4adb2e2 8c15b3b0 2f15506b 25a5d32b c3d83c0d d7165d08 cddea029
+    round 34: K=4d2c6dfc T1=8a74f938 T2=0717b36c | 918caca4 b696ca81 a4adb2e2 8c15b3b0 b98a49a3 25a5d32b c3d83c0d d7165d08
+    round 35: K=53380d13 T1=54c1cb22 T2=2881dfaa | 7d43aacc 918caca4 b696ca81 a4adb2e2 e0d77ed2 b98a49a3 25a5d32b c3d83c0d
+    round 36: K=650a7354 T1=0693bbdc T2=fd1edbdf | 03b297bb 7d43aacc 918caca4 b696ca81 ab416ebe e0d77ed2 b98a49a3 25a5d32b
+    round 37: K=766a0abb T1=11be1793 T2=c8ed0320 | daab1ab3 03b297bb 7d43aacc 918caca4 c854e214 ab416ebe e0d77ed2 b98a49a3
+    round 38: K=81c2c92e T1=33b1af12 T2=eb027759 | 1eb4266b daab1ab3 03b297bb 7d43aacc c53e5bb6 c854e214 ab416ebe e0d77ed2
+    round 39: K=92722c85 T1=dad36ef4 T2=3f1e66fc | 19f1d5f0 1eb4266b daab1ab3 03b297bb 581719c0 c53e5bb6 c854e214 ab416ebe
+    round 40: K=a2bfe8a1 T1=8e499781 T2=895c9188 | 17a62909 19f1d5f0 1eb4266b daab1ab3 91fc2f3c 581719c0 c53e5bb6 c854e214
+    round 41: K=a81a664b T1=7dcff80c T2=b4b93896 | 328930a2 17a62909 19f1d5f0 1eb4266b 587b12bf 91fc2f3c 581719c0 c53e5bb6
+    round 42: K=c24b8b70 T1=53b22db4 T2=4112824b | 94c4afff 328930a2 17a62909 19f1d5f0 7266541f 587b12bf 91fc2f3c 581719c0
+    round 43: K=c76c51a3 T1=96499130 T2=9ef69d34 | 35402e64 94c4afff 328930a2 17a62909 b03b6720 7266541f 587b12bf 91fc2f3c
+    round 44: K=d192e819 T1=ebaecee2 T2=b3886033 | 9f372f15 35402e64 94c4afff 328930a2 0354f7eb b03b6720 7266541f 587b12bf
+    round 45: K=d6990624 T1=f0f6b846 T2=59219375 | 4a184bbb 9f372f15 35402e64 94c4afff 237fe8e8 0354f7eb b03b6720 7266541f
+    round 46: K=f40e3585 T1=6e7f0044 T2=0d82de39 | 7c01de7d 4a184bbb 9f372f15 35402e64 0343b043 237fe8e8 0354f7eb b03b6720
+    round 47: K=106aa070 T1=ce37201a T2=09a3b19e | d7dad1b8 7c01de7d 4a184bbb 9f372f15 03774e7e 0343b043 237fe8e8 0354f7eb
+    round 48: K=19a4c116 T1=a86bfcc4 T2=318fc5a0 | d9fbc264 d7dad1b8 7c01de7d 4a184bbb 47a32bd9 03774e7e 0343b043 237fe8e8
+    round 49: K=1e376c08 T1=79d31477 T2=a82d7e9c | 22009313 d9fbc264 d7dad1b8 7c01de7d c3eb6032 47a32bd9 03774e7e 0343b043
+    round 50: K=2748774c T1=946711f0 T2=26304b78 | ba975d68 22009313 d9fbc264 d7dad1b8 1068f06d c3eb6032 47a32bd9 03774e7e
+    round 51: K=34b0bcb5 T1=1e2da67f T2=5329746a | 71571ae9 ba975d68 22009313 d9fbc264 f6087837 1068f06d c3eb6032 47a32bd9
+    round 52: K=391c0cb3 T1=deafa167 T2=098d0530 | e83ca697 71571ae9 ba975d68 22009313 b8ab63cb f6087837 1068f06d c3eb6032
+    round 53: K=4ed8aa4a T1=0dee6191 T2=344156c9 | 422fb85a e83ca697 71571ae9 ba975d68 2feef4a4 b8ab63cb f6087837 1068f06d
+    round 54: K=5b9cca4f T1=59fb1973 T2=4cf8513e | a6f36ab1 422fb85a e83ca697 71571ae9 149276db 2feef4a4 b8ab63cb f6087837
+    round 55: K=682e6ff3 T1=f93014b3 T2=d3dad63f | cd0aeaf2 a6f36ab1 422fb85a e83ca697 6a872f9c 149276db 2feef4a4 b8ab63cb
+    round 56: K=748f82ee T1=413e3e81 T2=95ab04d1 | d6e94352 cd0aeaf2 a6f36ab1 422fb85a 297ae518 6a872f9c 149276db 2feef4a4
+    round 57: K=78a5636f T1=6680dcab T2=d10d17b7 | 378df462 d6e94352 cd0aeaf2 a6f36ab1 a8b09505 297ae518 6a872f9c 149276db
+    round 58: K=84c87814 T1=84efccf6 T2=f0ad2c1b | 759cf911 378df462 d6e94352 cd0aeaf2 2be337a7 a8b09505 297ae518 6a872f9c
+    round 59: K=8cc70208 T1=67c036e7 T2=5d96c8c7 | c556ffae 759cf911 378df462 d6e94352 34cb21d9 2be337a7 a8b09505 297ae518
+    round 60: K=90befffa T1=1a7f74f7 T2=8d7a2b6b | a7f9a062 c556ffae 759cf911 378df462 f168b849 34cb21d9 2be337a7 a8b09505
+    round 61: K=a4506ceb T1=b9198243 T2=3247d66c | eb6158af a7f9a062 c556ffae 759cf911 f0a776a5 f168b849 34cb21d9 2be337a7
+    round 62: K=bef9a3f7 T1=50f962c0 T2=a237ab3a | f3310dfa eb6158af a7f9a062 c556ffae c6965bd1 f0a776a5 f168b849 34cb21d9
+    round 63: K=c67178f2 T1=f697b59b T2=fa9d3a24 | f134efbf f3310dfa eb6158af a7f9a062 bbeeb549 c6965bd1 f0a776a5 f168b849
+  H after block: aa113c85 2f1086bb 87999518 fdcfe999 92587a72 72c4e530 3ca114ed 1abc65f0
+------------------------------------------------------------------------------
+  Block 3/3: 2e7c696e7465726e616c3a2f2f64617461626173652f76657269666965647c313736303030303030308000000000000000000000000000000000000000000548
+    W[00] = 2e7c696e
+    W[01] = 7465726e
+    W[02] = 616c3a2f
+    W[03] = 2f646174
+    W[04] = 61626173
+    W[05] = 652f7665
+    W[06] = 72696669
+    W[07] = 65647c31
+    W[08] = 37363030
+    W[09] = 30303030
+    W[10] = 30800000
+    W[11] = 00000000
+    W[12] = 00000000
+    W[13] = 00000000
+    W[14] = 00000000
+    W[15] = 00000548
+    W[16] = edac934e
+    W[17] = 0356f9d9
+    W[18] = 335149ab
+    W[19] = 45ee26a7
+    W[20] = 0b45766e
+    W[21] = c1f94ac3
+    W[22] = f9cb9f6f
+    W[23] = c99f9dbb
+    W[24] = 615c05ae
+    W[25] = a74b8016
+    W[26] = f8e8d22b
+    W[27] = bb65cc1a
+    W[28] = 35680420
+    W[29] = 596c731c
+    W[30] = 5d8ae476
+    W[31] = be1577a1
+    W[32] = cfb4cd4e
+    W[33] = 13b1810b
+    W[34] = bd9432c6
+    W[35] = ecdbd985
+    W[36] = d0d301b1
+    W[37] = de5ec6da
+    W[38] = 228a3cae
+    W[39] = a658af47
+    W[40] = a87a4d24
+    W[41] = 23a89a83
+    W[42] = a5fe6813
+    W[43] = 3221cb28
+    W[44] = 3c41e5b2
+    W[45] = b70c2514
+    W[46] = db9ac92c
+    W[47] = b3cf1711
+    W[48] = a4f60fac
+    W[49] = b96e06d1
+    W[50] = 95e4b109
+    W[51] = a6922153
+    W[52] = 76217ae8
+    W[53] = e5e36e67
+    W[54] = 18e45e69
+    W[55] = f52bcca9
+    W[56] = 2b7a74fd
+    W[57] = 037ab2fc
+    W[58] = e666ee30
+    W[59] = d200d5fb
+    W[60] = 03d7fb88
+    W[61] = 30f5f143
+    W[62] = c4569a83
+    W[63] = f40b53fd
+    round 00: K=428a2f98 T1=72ca7762 T2=796c9d99 | ec3714fb aa113c85 2f1086bb 87999518 709a60fb 92587a72 72c4e530 3ca114ed
+    round 01: K=71374491 T1=f436b8d5 T2=2e925ff1 | 22c918c6 ec3714fb aa113c85 2f1086bb 7bd04ded 709a60fb 92587a72 72c4e530
+    round 02: K=b5c0fbcf T1=5af15bac T2=14f165b9 | 6fe2c165 22c918c6 ec3714fb aa113c85 8a01e267 7bd04ded 709a60fb 92587a72
+    round 03: K=e9b5dba5 T1=f8356cf8 T2=4ab96bd7 | 42eed8cf 6fe2c165 22c918c6 ec3714fb a246a97d 8a01e267 7bd04ded 709a60fb
+    round 04: K=3956c25b T1=e14e564f T2=108d7515 | f1dbcb64 42eed8cf 6fe2c165 22c918c6 cd856b4a a246a97d 8a01e267 7bd04ded
+    round 05: K=59f111f1 T1=3dcf8016 T2=6c67b925 | aa37393b f1dbcb64 42eed8cf 6fe2c165 609898dc cd856b4a a246a97d 8a01e267
+    round 06: K=923f82a4 T1=77b3141d T2=e2b44ace | 5a675eeb aa37393b f1dbcb64 42eed8cf e795d582 609898dc cd856b4a a246a97d
+    round 07: K=ab1c5ed5 T1=8c80a3ea T2=b7300554 | 43b0a93e 5a675eeb aa37393b f1dbcb64 cf6f7cb9 e795d582 609898dc cd856b4a
+    round 08: K=d807aa98 T1=8c1327d0 T2=65f207ff | f2052fcf 43b0a93e 5a675eeb aa37393b 7deef334 cf6f7cb9 e795d582 609898dc
+    round 09: K=12835b01 T1=b2cd34eb T2=e8671401 | 9b3448ec f2052fcf 43b0a93e 5a675eeb 5d046e26 7deef334 cf6f7cb9 e795d582
+    round 10: K=243185be T1=fb3f7018 T2=83bea3e3 | 7efe13fb 9b3448ec f2052fcf 43b0a93e 55a6cf03 5d046e26 7deef334 cf6f7cb9
+    round 11: K=550c7dc3 T1=e0242701 T2=b25faae4 | 9283d1e5 7efe13fb 9b3448ec f2052fcf 23d4d03f 55a6cf03 5d046e26 7deef334
+    round 12: K=72be5d74 T1=5f3574f6 T2=7f82481a | deb7bd10 9283d1e5 7efe13fb 9b3448ec 513aa4c5 23d4d03f 55a6cf03 5d046e26
+    round 13: K=80deb1fe T1=f4349a9a T2=e096eb74 | d4cb860e deb7bd10 9283d1e5 7efe13fb 8f68e386 513aa4c5 23d4d03f 55a6cf03
+    round 14: K=9bdc06a7 T1=f1dd143c T2=81e01190 | 73bd25cc d4cb860e deb7bd10 9283d1e5 70db2837 8f68e386 513aa4c5 23d4d03f
+    round 15: K=c19bf174 T1=9d92d83e T2=9cdb8a60 | 3a6e629e 73bd25cc d4cb860e deb7bd10 3016aa23 70db2837 8f68e386 513aa4c5
+    round 16: K=e49b69c1 T1=a6f05560 T2=96cf59cb | 3dbfaf2b 3a6e629e 73bd25cc d4cb860e 85a81270 3016aa23 70db2837 8f68e386
+    round 17: K=efbe4786 T1=4ae07c15 T2=8449d24f | cf2a4e64 3dbfaf2b 3a6e629e 73bd25cc 1fac0223 85a81270 3016aa23 70db2837
+    round 18: K=0fc19dc6 T1=f7c50dcf T2=2903e825 | 20c8f5f4 cf2a4e64 3dbfaf2b 3a6e629e 6b82339b 1fac0223 85a81270 3016aa23
+    round 19: K=240ca1cc T1=09942a36 T2=b1efdb1d | bb840553 20c8f5f4 cf2a4e64 3dbfaf2b 44028cd4 6b82339b 1fac0223 85a81270
+    round 20: K=2de92c6f T1=e5639840 T2=7ff1d90e | 6555714e bb840553 20c8f5f4 cf2a4e64 2323476b 44028cd4 6b82339b 1fac0223
+    round 21: K=4a7484aa T1=44e76344 T2=68a7c4c3 | ad8f2807 6555714e bb840553 20c8f5f4 1411b1a8 2323476b 44028cd4 6b82339b
+    round 22: K=5cb0a9dc T1=9f8b9b5c T2=4583da15 | e50f7571 ad8f2807 6555714e bb840553 c0549150 1411b1a8 2323476b 44028cd4
+    round 23: K=76f988da T1=eb217b4b T2=d428a3fa | bf4a1f45 e50f7571 ad8f2807 6555714e a6a5809e c0549150 1411b1a8 2323476b
+    round 24: K=983e5152 T1=e8605d7c T2=6a91a8c1 | 52f2063d bf4a1f45 e50f7571 ad8f2807 4db5ceca a6a5809e c0549150 1411b1a8
+    round 25: K=a831c66d T1=130c8e69 T2=a498fac9 | b7a58932 52f2063d bf4a1f45 e50f7571 c09bb670 4db5ceca a6a5809e c0549150
+    round 26: K=b00327c8 T1=10b757e0 T2=2a3a24f3 | 3af17cd3 b7a58932 52f2063d bf4a1f45 f5c6cd51 c09bb670 4db5ceca a6a5809e
+    round 27: K=bf597fc7 T1=f8a75e6f T2=20c7d087 | 196f2ef6 3af17cd3 b7a58932 52f2063d b7f17db4 f5c6cd51 c09bb670 4db5ceca
+    round 28: K=c6e00bf3 T1=dcc08faf T2=89360593 | 65f69542 196f2ef6 3af17cd3 b7a58932 2fb295ec b7f17db4 f5c6cd51 c09bb670
+    round 29: K=d5a79147 T1=bc15e29a T2=2332c045 | df48a2df 65f69542 196f2ef6 3af17cd3 73bb6bcc 2fb295ec b7f17db4 f5c6cd51
+    round 30: K=06ca6351 T1=9803a80f T2=21165465 | b919fc74 df48a2df 65f69542 196f2ef6 d2f524e2 73bb6bcc 2fb295ec b7f17db4
+    round 31: K=14292967 T1=7767cbe6 T2=a76b198c | 1ed2e572 b919fc74 df48a2df 65f69542 90d6fadc d2f524e2 73bb6bcc 2fb295ec
+    round 32: K=27b70a85 T1=5dc7befb T2=870a6c26 | e4d22b21 1ed2e572 b919fc74 df48a2df c3be543d 90d6fadc d2f524e2 73bb6bcc
+    round 33: K=2e1b2138 T1=f5fc0f68 T2=256a193a | 1b6628a2 e4d22b21 1ed2e572 b919fc74 d544b247 c3be543d 90d6fadc d2f524e2
+    round 34: K=4d2c6dfc T1=9542b7f6 T2=7a3e0296 | 0f80ba8c 1b6628a2 e4d22b21 1ed2e572 4e5cb46a d544b247 c3be543d 90d6fadc
+    round 35: K=53380d13 T1=a0fc5e2b T2=e52c8d38 | 8628eb63 0f80ba8c 1b6628a2 e4d22b21 bfcf439d 4e5cb46a d544b247 c3be543d
+    round 36: K=650a7354 T1=2ad183c5 T2=285c3029 | 532db3ee 8628eb63 0f80ba8c 1b6628a2 0fa3aee6 bfcf439d 4e5cb46a d544b247
+    round 37: K=766a0abb T1=0f14a031 T2=c49f08c8 | d3b3a8f9 532db3ee 8628eb63 0f80ba8c 2a7ac8d3 0fa3aee6 bfcf439d 4e5cb46a
+    round 38: K=81c2c92e T1=fdfa1403 T2=d0ab3cd8 | cea550db d3b3a8f9 532db3ee 8628eb63 0d7ace8f 2a7ac8d3 0fa3aee6 bfcf439d
+    round 39: K=92722c85 T1=54490c31 T2=b3d9ff21 | 08230b52 cea550db d3b3a8f9 532db3ee da71f794 0d7ace8f 2a7ac8d3 0fa3aee6
+    round 40: K=a2bfe8a1 T1=1c61f6ff T2=1f58d4c7 | 3bbacbc6 08230b52 cea550db d3b3a8f9 6f8faaed da71f794 0d7ace8f 2a7ac8d3
+    round 41: K=a81a664b T1=70766a10 T2=4693c39b | b70a2dab 3bbacbc6 08230b52 cea550db 442a1309 6f8faaed da71f794 0d7ace8f
+    round 42: K=c24b8b70 T1=a552525b T2=e353a9a9 | 88a5fc04 b70a2dab 3bbacbc6 08230b52 73f7a336 442a1309 6f8faaed da71f794
+    round 43: K=c76c51a3 T1=64fa5b69 T2=11a81592 | 76a270fb 88a5fc04 b70a2dab 3bbacbc6 6d1d66bb 73f7a336 442a1309 6f8faaed
+    round 44: K=d192e819 T1=9306376a T2=8a5341a2 | 1d59790c 76a270fb 88a5fc04 b70a2dab cec10330 6d1d66bb 73f7a336 442a1309
+    round 45: K=d6990624 T1=14aa24c2 T2=c773fd09 | dc1e21cb 1d59790c 76a270fb 88a5fc04 cbb4526d cec10330 6d1d66bb 73f7a336
+    round 46: K=f40e3585 T1=52e859bf T2=ddf8b9be | 30e1137d dc1e21cb 1d59790c 76a270fb db8e55c3 cbb4526d cec10330 6d1d66bb
+    round 47: K=106aa070 T1=715c1a1d T2=6ff56861 | e151827e 30e1137d dc1e21cb 1d59790c e7fe8b18 db8e55c3 cbb4526d cec10330
+    round 48: K=19a4c116 T1=58b0aee5 T2=ddfb9515 | 36ac43fa e151827e 30e1137d dc1e21cb 760a27f1 e7fe8b18 db8e55c3 cbb4526d
+    round 49: K=1e376c08 T1=d1cd29b8 T2=545650c4 | 26237a7c 36ac43fa e151827e 30e1137d adeb4b83 760a27f1 e7fe8b18 db8e55c3
+    round 50: K=2748774c T1=8a41d342 T2=7da1619a | 07e334dc 26237a7c 36ac43fa e151827e bb22e6bf adeb4b83 760a27f1 e7fe8b18
+    round 51: K=34b0bcb5 T1=68d45cfe T2=526ef52d | bb43522b 07e334dc 26237a7c 36ac43fa 4a25df7c bb22e6bf adeb4b83 760a27f1
+    round 52: K=391c0cb3 T1=e180e42e T2=9a2912f9 | 7ba9f727 bb43522b 07e334dc 26237a7c 182d2828 4a25df7c bb22e6bf adeb4b83
+    round 53: K=4ed8aa4a T1=41c6d7fc T2=fbf0b397 | 3db78b93 7ba9f727 bb43522b 07e334dc 67ea5278 182d2828 4a25df7c bb22e6bf
+    round 54: K=5b9cca4f T1=938c04d3 T2=897e16d1 | 1d0a1ba4 3db78b93 7ba9f727 bb43522b 9b6f39af 67ea5278 182d2828 4a25df7c
+    round 55: K=682e6ff3 T1=e6ec330c T2=2fb89a74 | 16a4cd80 1d0a1ba4 3db78b93 7ba9f727 a22f8537 9b6f39af 67ea5278 182d2828
+    round 56: K=748f82ee T1=efe4d3b7 T2=1846119c | 082ae553 16a4cd80 1d0a1ba4 3db78b93 6b8ecade a22f8537 9b6f39af 67ea5278
+    round 57: K=78a5636f T1=7b803fe1 T2=5f3281a3 | dab2c184 082ae553 16a4cd80 1d0a1ba4 b937cb74 6b8ecade a22f8537 9b6f39af
+    round 58: K=84c87814 T1=5943b1d2 T2=0c2f3c1d | 6572edef dab2c184 082ae553 16a4cd80 764dcd76 b937cb74 6b8ecade a22f8537
+    round 59: K=8cc70208 T1=8c706eed T2=c5c31340 | 5233822d 6572edef dab2c184 082ae553 a3153c6d 764dcd76 b937cb74 6b8ecade
+    round 60: K=90befffa T1=ebf3965b T2=de21860c | ca151c67 5233822d 6572edef dab2c184 f41e7bae a3153c6d 764dcd76 b937cb74
+    round 61: K=a4506ceb T1=f2071379 T2=87fe1508 | 7a052881 ca151c67 5233822d 6572edef ccb9d4fd f41e7bae a3153c6d 764dcd76
+    round 62: K=bef9a3f7 T1=151b932b T2=683da806 | 7d593b31 7a052881 ca151c67 5233822d 7a8e811a ccb9d4fd f41e7bae a3153c6d
+    round 63: K=c67178f2 T1=3810eb01 T2=5c469a11 | 94578512 7d593b31 7a052881 ca151c67 8a446d2e 7a8e811a ccb9d4fd f41e7bae
+  H after block: 3e68c197 ac69c1ec 019ebd99 c7e50600 1c9ce7a0 ed53664a 095ae9ea 0edae19e
+  DIGEST [INNER = H((K' xor ipad) || m)] = 3e68c197ac69c1ec019ebd99c7e506001c9ce7a0ed53664a095ae9ea0edae19e
+==============================================================================
+SHA-256 [OUTER = H((K' xor opad) || INNER)]
+  input length : 96 bytes (768 bits)
+  padding      : append 0x80, zeros to 56 mod 64, then 64-bit length 768
+  padded length: 128 bytes = 2 block(s) of 64 bytes
+  initial H    : 6a09e667 bb67ae85 3c6ef372 a54ff53a 510e527f 9b05688c 1f83d9ab 5be0cd19
+------------------------------------------------------------------------------
+  Block 1/2: 29282f712f28293839322871303d3e713839313371373925716e6c6e6a5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c
+    W[00] = 29282f71
+    W[01] = 2f282938
+    W[02] = 39322871
+    W[03] = 303d3e71
+    W[04] = 38393133
+    W[05] = 71373925
+    W[06] = 716e6c6e
+    W[07] = 6a5c5c5c
+    W[08] = 5c5c5c5c
+    W[09] = 5c5c5c5c
+    W[10] = 5c5c5c5c
+    W[11] = 5c5c5c5c
+    W[12] = 5c5c5c5c
+    W[13] = 5c5c5c5c
+    W[14] = 5c5c5c5c
+    W[15] = 5c5c5c5c
+    W[16] = ab2c9d3e
+    W[17] = a07fa758
+    W[18] = 1e9c625e
+    W[19] = e14490f0
+    W[20] = dc86ce2f
+    W[21] = f1c6603d
+    W[22] = 2f3826ce
+    W[23] = b5d25501
+    W[24] = b8b5444a
+    W[25] = 7f2a7ba4
+    W[26] = ec47378d
+    W[27] = 4fc0c99d
+    W[28] = 6f533b23
+    W[29] = ada7a578
+    W[30] = b140e40e
+    W[31] = 8ac62b8a
+    W[32] = e59b1b4d
+    W[33] = 04d6b7be
+    W[34] = 37297821
+    W[35] = d563e6e7
+    W[36] = 1b1c278c
+    W[37] = c2ac8c89
+    W[38] = d1c11fba
+    W[39] = 46c84e9a
+    W[40] = 439c42f0
+    W[41] = b096e102
+    W[42] = 6be2b871
+    W[43] = 9d6637d0
+    W[44] = 4addb85b
+    W[45] = 8ee6fadd
+    W[46] = f1ed999a
+    W[47] = b22469c4
+    W[48] = e77154a9
+    W[49] = 4532e6b9
+    W[50] = 8247113d
+    W[51] = 62932041
+    W[52] = 3d8fbb3b
+    W[53] = d13f75ae
+    W[54] = decd2d12
+    W[55] = 7ad940e4
+    W[56] = 671f0f64
+    W[57] = fd05bf2c
+    W[58] = 741f7f2d
+    W[59] = 151b7224
+    W[60] = 8101b273
+    W[61] = 92c0cb5c
+    W[62] = e170b4ac
+    W[63] = b02f9612
+    round 00: K=428a2f98 T1=1ca01cd9 T2=08909ae5 | 2530b7be 6a09e667 bb67ae85 3c6ef372 c1f01213 510e527f 9b05688c 1f83d9ab
+    round 01: K=71374491 T1=105fb9bd T2=2185a3a5 | 31e55d62 2530b7be 6a09e667 bb67ae85 4ccead2f c1f01213 510e527f 9b05688c
+    round 02: K=b5c0fbcf T1=5b4513e6 T2=133f481b | 6e845c01 31e55d62 2530b7be 6a09e667 16acc26b 4ccead2f c1f01213 510e527f
+    round 03: K=e9b5dba5 T1=e8374fea T2=d07ec3ba | b8b613a4 6e845c01 31e55d62 2530b7be 52413651 16acc26b 4ccead2f c1f01213
+    round 04: K=3956c25b T1=0206f566 T2=a3eb30db | a5f22641 b8b613a4 6e845c01 31e55d62 2737ad24 52413651 16acc26b 4ccead2f
+    round 05: K=59f111f1 T1=da4f08e2 T2=409eb697 | 1aedbf79 a5f22641 b8b613a4 6e845c01 0c346644 2737ad24 52413651 16acc26b
+    round 06: K=923f82a4 T1=33525aa5 T2=c4849439 | f7d6eede 1aedbf79 a5f22641 b8b613a4 a1d6b6a6 0c346644 2737ad24 52413651
+    round 07: K=ab1c5ed5 T1=12f753e2 T2=48b02d38 | 5ba7811a f7d6eede 1aedbf79 a5f22641 cbad6786 a1d6b6a6 0c346644 2737ad24
+    round 08: K=d807aa98 T1=1e73de35 T2=5c27036e | 7a9ae1a3 5ba7811a f7d6eede 1aedbf79 c4660476 cbad6786 a1d6b6a6 0c346644
+    round 09: K=12835b01 T1=c39403da T2=33d2c2ef | f766c6c9 7a9ae1a3 5ba7811a f7d6eede de81c353 c4660476 cbad6786 a1d6b6a6
+    round 10: K=243185be T1=4d713c70 T2=4c33eee4 | 99a52b54 f766c6c9 7a9ae1a3 5ba7811a 45482b4e de81c353 c4660476 cbad6786
+    round 11: K=550c7dc3 T1=360477a1 T2=e407b95b | 1a0c30fc 99a52b54 f766c6c9 7a9ae1a3 91abf8bb 45482b4e de81c353 c4660476
+    round 12: K=72be5d74 T1=0f51b0e5 T2=4cc44f12 | 5c15fff7 1a0c30fc 99a52b54 f766c6c9 89ec9288 91abf8bb 45482b4e de81c353
+    round 13: K=80deb1fe T1=06e55717 T2=97457e16 | 9e2ad52d 5c15fff7 1a0c30fc 99a52b54 fe4c1de0 89ec9288 91abf8bb 45482b4e
+    round 14: K=9bdc06a7 T1=e1588877 T2=83bfe862 | 651870d9 9e2ad52d 5c15fff7 1a0c30fc 7afdb3cb fe4c1de0 89ec9288 91abf8bb
+    round 15: K=c19bf174 T1=d54da50f T2=1a67475e | efb4ec6d 651870d9 9e2ad52d 5c15fff7 ef59d60b 7afdb3cb fe4c1de0 89ec9288
+    round 16: K=e49b69c1 T1=d63dbf07 T2=ba6ce56f | 90aaa476 efb4ec6d 651870d9 9e2ad52d 3253befe ef59d60b 7afdb3cb fe4c1de0
+    round 17: K=efbe4786 T1=08581f5e T2=12c8da87 | 1b20f9e5 90aaa476 efb4ec6d 651870d9 a682f48b 3253befe ef59d60b 7afdb3cb
+    round 18: K=0fc19dc6 T1=134c08d8 T2=a5a85f77 | b8f4684f 1b20f9e5 90aaa476 efb4ec6d 786479b1 a682f48b 3253befe ef59d60b
+    round 19: K=240ca1cc T1=d8b1456b T2=1682cbba | ef341125 b8f4684f 1b20f9e5 90aaa476 c86631d8 786479b1 a682f48b 3253befe
+    round 20: K=2de92c6f T1=16c92794 T2=dddb63ba | f4a48b4e ef341125 b8f4684f 1b20f9e5 a773cc0a c86631d8 786479b1 a682f48b
+    round 21: K=4a7484aa T1=cd532f45 T2=7227c574 | 3f7af4b9 f4a48b4e ef341125 b8f4684f e874292a a773cc0a c86631d8 786479b1
+    round 22: K=5cb0a9dc T1=59a7ae8a T2=00fa3331 | 5aa1e1bb 3f7af4b9 f4a48b4e ef341125 129c16d9 e874292a a773cc0a c86631d8
+    round 23: K=76f988da T1=8c0d270d T2=db9521c6 | 67a248d3 5aa1e1bb 3f7af4b9 f4a48b4e 7b413832 129c16d9 e874292a a773cc0a
+    round 24: K=983e5152 T1=f9d9e8b8 T2=95f3c373 | 8fcdac2b 67a248d3 5aa1e1bb 3f7af4b9 ee7e7406 7b413832 129c16d9 e874292a
+    round 25: K=a831c66d T1=2eeed37f T2=03c1a413 | 32b07792 8fcdac2b 67a248d3 5aa1e1bb 6e69c838 ee7e7406 7b413832 129c16d9
+    round 26: K=b00327c8 T1=009f5c5e T2=19842d40 | 1a23899e 32b07792 8fcdac2b 67a248d3 5b413e19 6e69c838 ee7e7406 7b413832
+    round 27: K=bf597fc7 T1=7fb42a26 T2=5efff8ad | deb422d3 1a23899e 32b07792 8fcdac2b e75672f9 5b413e19 6e69c838 ee7e7406
+    round 28: K=c6e00bf3 T1=83b4452b T2=4c68d601 | d01d1b2c deb422d3 1a23899e 32b07792 1381f156 e75672f9 5b413e19 6e69c838
+    round 29: K=d5a79147 T1=ef6e5a42 T2=73428101 | 62b0db43 d01d1b2c deb422d3 1a23899e 221ed1d4 1381f156 e75672f9 5b413e19
+    round 30: K=06ca6351 T1=3ff24b81 T2=948e4a1f | d48095a0 62b0db43 d01d1b2c deb422d3 5a15d51f 221ed1d4 1381f156 e75672f9
+    round 31: K=14292967 T1=5e445381 T2=6b009d5e | c944f0df d48095a0 62b0db43 d01d1b2c 3cf87654 5a15d51f 221ed1d4 1381f156
+    round 32: K=27b70a85 T1=213a4185 T2=27ecdaf8 | 49271c7d c944f0df d48095a0 62b0db43 f1575cb1 3cf87654 5a15d51f 221ed1d4
+    round 33: K=2e1b2138 T1=89b6af49 T2=f6d71000 | 808dbf49 49271c7d c944f0df d48095a0 ec678a8c f1575cb1 3cf87654 5a15d51f
+    round 34: K=4d2c6dfc T1=21348cb9 T2=75980a1a | 96cc96d3 808dbf49 49271c7d c944f0df f5b52259 ec678a8c f1575cb1 3cf87654
+    round 35: K=53380d13 T1=407517cd T2=e2027be4 | 227793b1 96cc96d3 808dbf49 49271c7d 09ba08ac f5b52259 ec678a8c f1575cb1
+    round 36: K=650a7354 T1=d0170300 T2=8e27cbaa | 5e3eceaa 227793b1 96cc96d3 808dbf49 193e1f7d 09ba08ac f5b52259 ec678a8c
+    round 37: K=766a0abb T1=9801ab2e T2=306681d7 | c8682d05 5e3eceaa 227793b1 96cc96d3 188f6a77 193e1f7d 09ba08ac f5b52259
+    round 38: K=81c2c92e T1=37ab2e06 T2=04feeec2 | 3caa1cc8 c8682d05 5e3eceaa 227793b1 ce77c4d9 188f6a77 193e1f7d 09ba08ac
+    round 39: K=92722c85 T1=c3e65c4c T2=9d424f18 | 6128ab64 3caa1cc8 c8682d05 5e3eceaa e65deffd ce77c4d9 188f6a77 193e1f7d
+    round 40: K=a2bfe8a1 T1=054452da T2=49ecdf5c | 4f313236 6128ab64 3caa1cc8 c8682d05 63832184 e65deffd ce77c4d9 188f6a77
+    round 41: K=a81a664b T1=40495674 T2=33df269c | 74287d10 4f313236 6128ab64 3caa1cc8 08b18379 63832184 e65deffd ce77c4d9
+    round 42: K=c24b8b70 T1=b735e2f7 T2=b9a63b0b | 70dc1e02 74287d10 4f313236 6128ab64 f3dfffbf 08b18379 63832184 e65deffd
+    round 43: K=c76c51a3 T1=3390d8a1 T2=9094c6b5 | c4259f56 70dc1e02 74287d10 4f313236 94b98405 f3dfffbf 08b18379 63832184
+    round 44: K=d192e819 T1=e2afbd5f T2=51ee3cfb | 349dfa5a c4259f56 70dc1e02 74287d10 31e0ef95 94b98405 f3dfffbf 08b18379
+    round 45: K=d6990624 T1=97078de4 T2=9cbd50fd | 33c4dee1 349dfa5a c4259f56 70dc1e02 0b300af4 31e0ef95 94b98405 f3dfffbf
+    round 46: K=f40e3585 T1=862e39a2 T2=dd090ba3 | 63374545 33c4dee1 349dfa5a c4259f56 f70a57a4 0b300af4 31e0ef95 94b98405
+    round 47: K=106aa070 T1=3d92535d T2=e389bba8 | 211c0f05 63374545 33c4dee1 349dfa5a 01b7f2b3 f70a57a4 0b300af4 31e0ef95
+    round 48: K=19a4c116 T1=7f9910ec T2=63666eea | e2ff7fd6 211c0f05 63374545 33c4dee1 b4370b46 01b7f2b3 f70a57a4 0b300af4
+    round 49: K=1e376c08 T1=1b5daded T2=1f36e2ca | 3a9490b7 e2ff7fd6 211c0f05 63374545 4f228cce b4370b46 01b7f2b3 f70a57a4
+    round 50: K=2748774c T1=d70463e9 T2=3bfa4bfa | 12feafe3 3a9490b7 e2ff7fd6 211c0f05 3a3ba92e 4f228cce b4370b46 01b7f2b3
+    round 51: K=34b0bcb5 T1=a81d98c3 T2=7417703d | 1c350900 12feafe3 3a9490b7 e2ff7fd6 c939a7c8 3a3ba92e 4f228cce b4370b46
+    round 52: K=391c0cb3 T1=800ca211 T2=b5de2d3b | 35eacf4c 1c350900 12feafe3 3a9490b7 630c21e7 c939a7c8 3a3ba92e 4f228cce
+    round 53: K=4ed8aa4a T1=efe6f940 T2=f124bb92 | e10bb4d2 35eacf4c 1c350900 12feafe3 2a7b89f7 630c21e7 c939a7c8 3a3ba92e
+    round 54: K=5b9cca4f T1=37362341 T2=65323c2d | 9c685f6e e10bb4d2 35eacf4c 1c350900 4a34d324 2a7b89f7 630c21e7 c939a7c8
+    round 55: K=682e6ff3 T1=c7420279 T2=b27e2e36 | 79c030af 9c685f6e e10bb4d2 35eacf4c e3770b79 4a34d324 2a7b89f7 630c21e7
+    round 56: K=748f82ee T1=bc2b461c T2=5511b4bb | 113cfad7 79c030af 9c685f6e e10bb4d2 f2161568 e3770b79 4a34d324 2a7b89f7
+    round 57: K=78a5636f T1=903a1eec T2=fa856605 | 8abf84f1 113cfad7 79c030af 9c685f6e 7145d3be f2161568 e3770b79 4a34d324
+    round 58: K=84c87814 T1=6235c49a T2=d4ed23e1 | 3722e87b 8abf84f1 113cfad7 79c030af fe9e2408 7145d3be f2161568 e3770b79
+    round 59: K=8cc70208 T1=e3554038 T2=18efd8c8 | fc451900 3722e87b 8abf84f1 113cfad7 5d1570e7 fe9e2408 7145d3be f2161568
+    round 60: K=90befffa T1=8b52efb0 T2=a19a300a | 2ced1fba fc451900 3722e87b 8abf84f1 9c8fea87 5d1570e7 fe9e2408 7145d3be
+    round 61: K=a4506ceb T1=2fe15e2d T2=fef9e16f | 2edb3f9c 2ced1fba fc451900 3722e87b baa0e31e 9c8fea87 5d1570e7 fe9e2408
+    round 62: K=bef9a3f7 T1=c5eac85f T2=c876e91d | 8e61b17c 2edb3f9c 2ced1fba fc451900 fd0db0da baa0e31e 9c8fea87 5d1570e7
+    round 63: K=c67178f2 T1=82ad6415 T2=5da32d27 | e050913c 8e61b17c 2edb3f9c 2ced1fba 7ef27d15 fd0db0da baa0e31e 9c8fea87
+  H after block: 4a5a77a3 49c96001 6b4a330e d23d14f4 d000cf94 98131966 da24bcc9 f870b7a0
+------------------------------------------------------------------------------
+  Block 2/2: 3e68c197ac69c1ec019ebd99c7e506001c9ce7a0ed53664a095ae9ea0edae19e8000000000000000000000000000000000000000000000000000000000000300
+    W[00] = 3e68c197
+    W[01] = ac69c1ec
+    W[02] = 019ebd99
+    W[03] = c7e50600
+    W[04] = 1c9ce7a0
+    W[05] = ed53664a
+    W[06] = 095ae9ea
+    W[07] = 0edae19e
+    W[08] = 80000000
+    W[09] = 00000000
+    W[10] = 00000000
+    W[11] = 00000000
+    W[12] = 00000000
+    W[13] = 00000000
+    W[14] = 00000000
+    W[15] = 00000300
+    W[16] = fb17823b
+    W[17] = 4ba06c9b
+    W[18] = 8bf65fd7
+    W[19] = 7df3ccdb
+    W[20] = 52b32203
+    W[21] = fc807eb6
+    W[22] = 8451c6f7
+    W[23] = 4ba505a8
+    W[24] = a724936e
+    W[25] = ae6a25be
+    W[26] = 59e71b2d
+    W[27] = a8f63a74
+    W[28] = 6b65fcbf
+    W[29] = 5eb0c3e2
+    W[30] = 8e3787af
+    W[31] = a8d980b2
+    W[32] = 014902d7
+    W[33] = bf898497
+    W[34] = 20910e96
+    W[35] = a0c46a96
+    W[36] = c5ba8609
+    W[37] = d129360c
+    W[38] = 59a9f4cb
+    W[39] = f85333fd
+    W[40] = 0d970107
+    W[41] = 65ff076d
+    W[42] = ce1d8983
+    W[43] = de88d0b5
+    W[44] = b1e53ad1
+    W[45] = da082bc5
+    W[46] = d10f7c4d
+    W[47] = b5bbc815
+    W[48] = 128ee836
+    W[49] = 96c29c9d
+    W[50] = cc2ff5ad
+    W[51] = 1b60c328
+    W[52] = f2174724
+    W[53] = fce5445f
+    W[54] = 82b5dd84
+    W[55] = e5656239
+    W[56] = 115b61bb
+    W[57] = cbd10e04
+    W[58] = 0aae851e
+    W[59] = 737b2200
+    W[60] = dafd5280
+    W[61] = b0ab7795
+    W[62] = 89750bf7
+    W[63] = 70a4b2e2
+    round 00: K=428a2f98 T1=b545ab6b T2=519cb515 | 06e26080 4a5a77a3 49c96001 6b4a330e 8782c05f d000cf94 98131966 da24bcc9
+    round 01: K=71374491 T1=44667114 T2=d7050fa9 | 1b6b80bd 06e26080 4a5a77a3 49c96001 afb0a422 8782c05f d000cf94 98131966
+    round 02: K=b5c0fbcf T1=fdacc437 T2=f79b2fbf | f547f3f6 1b6b80bd 06e26080 4a5a77a3 47762438 afb0a422 8782c05f d000cf94
+    round 03: K=e9b5dba5 T1=e653c017 T2=548d6dcb | 3ae12de2 f547f3f6 1b6b80bd 06e26080 30ae37ba 47762438 afb0a422 8782c05f
+    round 04: K=3956c25b T1=b54c7e92 T2=a081b690 | 55ce3522 3ae12de2 f547f3f6 1b6b80bd bc2edf12 30ae37ba 47762438 afb0a422
+    round 05: K=59f111f1 T1=2a3c0b90 T2=7a7ce050 | a4b8ebe0 55ce3522 3ae12de2 f547f3f6 45a78c4d bc2edf12 30ae37ba 47762438
+    round 06: K=923f82a4 T1=86b75cda T2=ca6ccb8f | 51242869 a4b8ebe0 55ce3522 3ae12de2 7bff50d0 45a78c4d bc2edf12 30ae37ba
+    round 07: K=ab1c5ed5 T1=5495f203 T2=dd4e4fdf | 31e441e2 51242869 a4b8ebe0 55ce3522 8f771fe5 7bff50d0 45a78c4d bc2edf12
+    round 08: K=d807aa98 T1=3131dacd T2=4413817d | 75455c4a 31e441e2 51242869 a4b8ebe0 87000fef 8f771fe5 7bff50d0 45a78c4d
+    round 09: K=12835b01 T1=1c155f40 T2=dbd81d57 | f7ed7c97 75455c4a 31e441e2 51242869 c0ce4b20 87000fef 8f771fe5 7bff50d0
+    round 10: K=243185be T1=afa0a6f8 T2=229c1c53 | d23cc34b f7ed7c97 75455c4a 31e441e2 00c4cf61 c0ce4b20 87000fef 8f771fe5
+    round 11: K=550c7dc3 T1=768ca47a T2=1549eac7 | 8bd68f41 d23cc34b f7ed7c97 75455c4a a870e65c 00c4cf61 c0ce4b20 87000fef
+    round 12: K=72be5d74 T1=bbd52094 T2=16c1ca8e | d296eb22 8bd68f41 d23cc34b f7ed7c97 311a7cde a870e65c 00c4cf61 c0ce4b20
+    round 13: K=80deb1fe T1=d0be0a3f T2=88b67078 | 59747ab7 d296eb22 8bd68f41 d23cc34b c8ab86d6 311a7cde a870e65c 00c4cf61
+    round 14: K=9bdc06a7 T1=91340af5 T2=ade3f38e | 3f17fe83 59747ab7 d296eb22 8bd68f41 6370ce40 c8ab86d6 311a7cde a870e65c
+    round 15: K=c19bf174 T1=2c1e1ebf T2=bf3d0686 | eb5b2545 3f17fe83 59747ab7 d296eb22 b7f4ae00 6370ce40 c8ab86d6 311a7cde
+    round 16: K=e49b69c1 T1=b4e72426 T2=b7c402ac | 6cab26d2 eb5b2545 3f17fe83 59747ab7 877e0f48 b7f4ae00 6370ce40 c8ab86d6
+    round 17: K=efbe4786 T1=5f89bcb6 T2=703e0c22 | cfc7c8d8 6cab26d2 eb5b2545 3f17fe83 b8fe376d 877e0f48 b7f4ae00 6370ce40
+    round 18: K=0fc19dc6 T1=aaf6acec T2=59e01407 | 04d6c0f3 cfc7c8d8 6cab26d2 eb5b2545 ea0eab6f b8fe376d 877e0f48 b7f4ae00
+    round 19: K=240ca1cc T1=dc7410a1 T2=ea761b6b | c6ea2c0c 04d6c0f3 cfc7c8d8 6cab26d2 c7cf35e6 ea0eab6f b8fe376d 877e0f48
+    round 20: K=2de92c6f T1=c2b5b77b T2=c0335821 | 82e90f9c c6ea2c0c 04d6c0f3 cfc7c8d8 2f60de4d c7cf35e6 ea0eab6f b8fe376d
+    round 21: K=4a7484aa T1=14b8ba28 T2=7f4a3340 | 9402ed68 82e90f9c c6ea2c0c 04d6c0f3 e4808300 2f60de4d c7cf35e6 ea0eab6f
+    round 22: K=5cb0a9dc T1=162fe596 T2=ccdbe629 | e30bcbbf 9402ed68 82e90f9c c6ea2c0c 1b06a689 e4808300 2f60de4d c7cf35e6
+    round 23: K=76f988da T1=24eadd6f T2=0c1ee4f9 | 3109c268 e30bcbbf 9402ed68 82e90f9c ebd5097b 1b06a689 e4808300 2f60de4d
+    round 24: K=983e5152 T1=a81ed887 T2=e9162378 | 9134fbff 3109c268 e30bcbbf 9402ed68 2b07e823 ebd5097b 1b06a689 e4808300
+    round 25: K=a831c66d T1=815eec9e T2=9968151b | 1ac701b9 9134fbff 3109c268 e30bcbbf 1561da06 2b07e823 ebd5097b 1b06a689
+    round 26: K=b00327c8 T1=f900db52 T2=6885b636 | 61869188 1ac701b9 9134fbff 3109c268 dc0ca711 1561da06 2b07e823 ebd5097b
+    round 27: K=bf597fc7 T1=2e40c9be T2=9feb1b89 | ce2be547 61869188 1ac701b9 9134fbff 5f4a8c26 dc0ca711 1561da06 2b07e823
+    round 28: K=c6e00bf3 T1=72689723 T2=c0a918bf | 3311afe2 ce2be547 61869188 1ac701b9 039d9322 5f4a8c26 dc0ca711 1561da06
+    round 29: K=d5a79147 T1=4b4a6861 T2=186e217b | 63b889dc 3311afe2 ce2be547 61869188 66116a1a 039d9322 5f4a8c26 dc0ca711
+    round 30: K=06ca6351 T1=aecba2ed T2=1763fc03 | c62f9ef0 63b889dc 3311afe2 ce2be547 10523475 66116a1a 039d9322 5f4a8c26
+    round 31: K=14292967 T1=93e45170 T2=dbafa5c8 | 6f93f738 c62f9ef0 63b889dc 3311afe2 621036b7 10523475 66116a1a 039d9322
+    round 32: K=27b70a85 T1=342e7628 T2=55b700e7 | 89e5770f 6f93f738 c62f9ef0 63b889dc 6740260a 621036b7 10523475 66116a1a
+    round 33: K=2e1b2138 T1=0e8b340f T2=9f812407 | ae0c5816 89e5770f 6f93f738 c62f9ef0 7243bdeb 6740260a 621036b7 10523475
+    round 34: K=4d2c6dfc T1=11d98a5e T2=09dbb3fd | 1bb53e5b ae0c5816 89e5770f 6f93f738 d809294e 7243bdeb 6740260a 621036b7
+    round 35: K=53380d13 T1=e37d6096 T2=6c727c70 | 4fefdd06 1bb53e5b ae0c5816 89e5770f 531157ce d809294e 7243bdeb 6740260a
+    round 36: K=650a7354 T1=4a768932 T2=d46aed16 | 1ee17648 4fefdd06 1bb53e5b ae0c5816 d45c0041 531157ce d809294e 7243bdeb
+    round 37: K=766a0abb T1=3354036b T2=5007092c | 835b0c97 1ee17648 4fefdd06 1bb53e5b e1605b81 d45c0041 531157ce d809294e
+    round 38: K=81c2c92e T1=4d5b592b T2=f843e3f6 | 459f3d21 835b0c97 1ee17648 4fefdd06 69109786 e1605b81 d45c0041 531157ce
+    round 39: K=92722c85 T1=34456f89 T2=cc74a2a8 | 00ba1231 459f3d21 835b0c97 1ee17648 84354c8f 69109786 e1605b81 d45c0041
+    round 40: K=a2bfe8a1 T1=9b4915c8 T2=3b89618f | d6d27757 00ba1231 459f3d21 835b0c97 ba2a8c10 84354c8f 69109786 e1605b81
+    round 41: K=a81a664b T1=8663cffb T2=4b71ab4e | d1d57b49 d6d27757 00ba1231 459f3d21 09bedc92 ba2a8c10 84354c8f 69109786
+    round 42: K=c24b8b70 T1=8aaebe43 T2=cca96a8f | 575828d2 d1d57b49 d6d27757 00ba1231 d04dfb64 09bedc92 ba2a8c10 84354c8f
+    round 43: K=c76c51a3 T1=2d7fd731 T2=8bb874fb | b9384c2c 575828d2 d1d57b49 d6d27757 2e39e962 d04dfb64 09bedc92 ba2a8c10
+    round 44: K=d192e819 T1=f73c3e79 T2=7f73d075 | 76b00eee b9384c2c 575828d2 d1d57b49 ce0eb5d0 2e39e962 d04dfb64 09bedc92
+    round 45: K=d6990624 T1=d7250d45 T2=a21c1ccf | 79412a14 76b00eee b9384c2c 575828d2 a8fa888e ce0eb5d0 2e39e962 d04dfb64
+    round 46: K=f40e3585 T1=79aa413d T2=c38bdf95 | 3d3620d2 79412a14 76b00eee b9384c2c d1026a0f a8fa888e ce0eb5d0 2e39e962
+    round 47: K=106aa070 T1=81fa1dd2 T2=ce8f5447 | 50897219 3d3620d2 79412a14 76b00eee 3b3269fe d1026a0f a8fa888e ce0eb5d0
+    round 48: K=19a4c116 T1=ea2c9821 T2=5a21df9f | 444e77c0 50897219 3d3620d2 79412a14 60dca70f 3b3269fe d1026a0f a8fa888e
+    round 49: K=1e376c08 T1=c143e8f9 T2=eadd3162 | ac211a5b 444e77c0 50897219 3d3620d2 3a85130d 60dca70f 3b3269fe d1026a0f
+    round 50: K=2748774c T1=fdf6057a T2=01c5bb87 | ffbbc101 ac211a5b 444e77c0 50897219 3b2c264c 3a85130d 60dca70f 3b3269fe
+    round 51: K=34b0bcb5 T1=75915fea T2=85105da1 | faa1bd8b ffbbc101 ac211a5b 444e77c0 c61ad203 3b2c264c 3a85130d 60dca70f
+    round 52: K=391c0cb3 T1=08a6a7e3 T2=92a32e90 | 9b49d673 faa1bd8b ffbbc101 ac211a5b 4cf51fa3 c61ad203 3b2c264c 3a85130d
+    round 53: K=4ed8aa4a T1=0130cf80 T2=6dc136c2 | 6ef20642 9b49d673 faa1bd8b ffbbc101 ad51e9db 4cf51fa3 c61ad203 3b2c264c
+    round 54: K=5b9cca4f T1=650de9ee T2=5c9895fe | c1a67fec 6ef20642 9b49d673 faa1bd8b 64c9aaef ad51e9db 4cf51fa3 c61ad203
+    round 55: K=682e6ff3 T1=c4cf2a26 T2=22d27830 | e7a1a256 c1a67fec 6ef20642 9b49d673 bf70e7b1 64c9aaef ad51e9db 4cf51fa3
+    round 56: K=748f82ee T1=7fdba494 T2=1578344c | 9553d8e0 e7a1a256 c1a67fec 6ef20642 1b257b07 bf70e7b1 64c9aaef ad51e9db
+    round 57: K=78a5636f T1=5fe3b205 T2=72d7d9d7 | d2bb8bdc 9553d8e0 e7a1a256 c1a67fec ced5b847 1b257b07 bf70e7b1 64c9aaef
+    round 58: K=84c87814 T1=ac84d789 T2=5c1a8f35 | 089f66be d2bb8bdc 9553d8e0 e7a1a256 6e2b5775 ced5b847 1b257b07 bf70e7b1
+    round 59: K=8cc70208 T1=4d771680 T2=5ae93072 | a86046f2 089f66be d2bb8bdc 9553d8e0 3518b8d6 6e2b5775 ced5b847 1b257b07
+    round 60: K=90befffa T1=43fd88c4 T2=a551df1d | e94f67e1 a86046f2 089f66be d2bb8bdc d95161a4 3518b8d6 6e2b5775 ced5b847
+    round 61: K=a4506ceb T1=6a5a9162 T2=21127b18 | 8b6d0c7a e94f67e1 a86046f2 089f66be 3d161d3e d95161a4 3518b8d6 6e2b5775
+    round 62: K=bef9a3f7 T1=a3f00ef0 T2=1eac394d | c29c483d 8b6d0c7a e94f67e1 a86046f2 ac8f75ae 3d161d3e d95161a4 3518b8d6
+    round 63: K=c67178f2 T1=32627546 T2=0bb73e60 | 3e19b3a6 c29c483d 8b6d0c7a e94f67e1 dac2bc38 ac8f75ae 3d161d3e d95161a4
+  H after block: 88742b49 0c65a83e f6b73f88 bb8c7cd5 aac38bcc 44a28f14 173ada07 d1c21944
+  DIGEST [OUTER = H((K' xor opad) || INNER)] = 88742b490c65a83ef6b73f88bb8c7cd5aac38bcc44a28f14173ada07d1c21944
+==============================================================================
+SHA-256 [PLAIN SHA-256 of original message]
+  input length : 105 bytes (840 bits)
+  padding      : append 0x80, zeros to 56 mod 64, then 64-bit length 840
+  padded length: 128 bytes = 2 block(s) of 64 bytes
+  initial H    : 6a09e667 bb67ae85 3c6ef372 a54ff53a 510e527f 9b05688c 1f83d9ab 5be0cd19
+------------------------------------------------------------------------------
+  Block 1/2: 53797374656d206865616c7468207265706f72743a20416c6c207365727665727320696e204c61622034206172652072756e6e696e67206f7074696d616c6c79
+    W[00] = 53797374
+    W[01] = 656d2068
+    W[02] = 65616c74
+    W[03] = 68207265
+    W[04] = 706f7274
+    W[05] = 3a20416c
+    W[06] = 6c207365
+    W[07] = 72766572
+    W[08] = 7320696e
+    W[09] = 204c6162
+    W[10] = 20342061
+    W[11] = 72652072
+    W[12] = 756e6e69
+    W[13] = 6e67206f
+    W[14] = 7074696d
+    W[15] = 616c6c79
+    W[16] = c1ca471a
+    W[17] = 00c8fe57
+    W[18] = 1e71ebd3
+    W[19] = 78e05fc1
+    W[20] = 76d64996
+    W[21] = aa206bd6
+    W[22] = 2f67dcfa
+    W[23] = 35d58611
+    W[24] = 61e4906a
+    W[25] = 80e4baa7
+    W[26] = 15e978e3
+    W[27] = fb3fbf92
+    W[28] = ce035e2a
+    W[29] = 948a2462
+    W[30] = 511ebaa0
+    W[31] = d665a35f
+    W[32] = 5e4cb4c7
+    W[33] = 5baa1901
+    W[34] = 80bc18a6
+    W[35] = 46ed2225
+    W[36] = 3dae146c
+    W[37] = 37139758
+    W[38] = 13d7c9fb
+    W[39] = 4a52d7ba
+    W[40] = 4d0985e6
+    W[41] = cd8804ba
+    W[42] = 24a87e8e
+    W[43] = d7be106b
+    W[44] = 9457e846
+    W[45] = 56996b6f
+    W[46] = 7237aa69
+    W[47] = 6483e96c
+    W[48] = dbbc1630
+    W[49] = 651490c4
+    W[50] = ed3bf278
+    W[51] = 107e9745
+    W[52] = 6ee9fda2
+    W[53] = 48bd09af
+    W[54] = 020ae209
+    W[55] = f04200ea
+    W[56] = 4c67dea2
+    W[57] = 029803e1
+    W[58] = 92ffd7dd
+    W[59] = ade80cf9
+    W[60] = 7cec80e7
+    W[61] = 96a5ad56
+    W[62] = 60ec79fd
+    W[63] = 935cc500
+    round 00: K=428a2f98 T1=46f160dc T2=08909ae5 | 4f81fbc1 6a09e667 bb67ae85 3c6ef372 ec415616 510e527f 9b05688c 1f83d9ab
+    round 01: K=71374491 T1=02f43f46 T2=f506f686 | f7fb35cc 4f81fbc1 6a09e667 bb67ae85 3f6332b8 ec415616 510e527f 9b05688c
+    round 02: K=b5c0fbcf T1=28d85fd9 T2=eed8393a | 17b09913 f7fb35cc 4f81fbc1 6a09e667 e4400e5e 3f6332b8 ec415616 510e527f
+    round 03: K=e9b5dba5 T1=5f7099eb T2=26c2915f | 86332b4a 17b09913 f7fb35cc 4f81fbc1 c97a8052 e4400e5e 3f6332b8 ec415616
+    round 04: K=3956c25b T1=8885aa14 T2=cf290a9d | 57aeb4b1 86332b4a 17b09913 f7fb35cc d807a5d5 c97a8052 e4400e5e 3f6332b8
+    round 05: K=59f111f1 T1=adc104fe T2=62668e1a | 10279318 57aeb4b1 86332b4a 17b09913 a5bc3aca d807a5d5 c97a8052 e4400e5e
+    round 06: K=923f82a4 T1=58c5c775 T2=18acb8d2 | 71728047 10279318 57aeb4b1 86332b4a 70766088 a5bc3aca d807a5d5 c97a8052
+    round 07: K=ab1c5ed5 T1=9b427dec T2=658cc651 | 00cf443d 71728047 10279318 57aeb4b1 2175a936 70766088 a5bc3aca d807a5d5
+    round 08: K=d807aa98 T1=0cc14fa4 T2=6d32a393 | 79f3f337 00cf443d 71728047 10279318 64700455 2175a936 70766088 a5bc3aca
+    round 09: K=12835b01 T1=f041bc6c T2=f9ffaeec | ea416b58 79f3f337 00cf443d 71728047 00694f84 64700455 2175a936 70766088
+    round 10: K=243185be T1=aa7714f4 T2=cebdceb1 | 7934e3a5 ea416b58 79f3f337 00cf443d 1be9953b 00694f84 64700455 2175a936
+    round 11: K=550c7dc3 T1=0d26939a T2=0a5a47df | 1780db79 7934e3a5 ea416b58 79f3f337 0df5d7d7 1be9953b 00694f84 64700455
+    round 12: K=72be5d74 T1=b2c3efa8 T2=184659ff | cb0a49a7 1780db79 7934e3a5 ea416b58 2cb7e2df 0df5d7d7 1be9953b 00694f84
+    round 13: K=80deb1fe T1=8c5320c9 T2=f1db20bc | 7e2e4185 cb0a49a7 1780db79 7934e3a5 76948c21 2cb7e2df 0df5d7d7 1be9953b
+    round 14: K=9bdc06a7 T1=a1e26940 T2=49b0be90 | eb9327d0 7e2e4185 cb0a49a7 1780db79 1b174ce5 76948c21 2cb7e2df 0df5d7d7
+    round 15: K=c19bf174 T1=eb1c3156 T2=34071848 | 1f23499e eb9327d0 7e2e4185 cb0a49a7 029d0ccf 1b174ce5 76948c21 2cb7e2df
+    round 16: K=e49b69c1 T1=349f60b2 T2=c5419495 | f9e0f547 1f23499e eb9327d0 7e2e4185 ffa9aa59 029d0ccf 1b174ce5 76948c21
+    round 17: K=efbe4786 T1=61cf9e4e T2=d3365387 | 3505f1d5 f9e0f547 1f23499e eb9327d0 dffddfd3 ffa9aa59 029d0ccf 1b174ce5
+    round 18: K=0fc19dc6 T1=74e04206 T2=11517265 | 8631b46b 3505f1d5 f9e0f547 1f23499e 607369d6 dffddfd3 ffa9aa59 029d0ccf
+    round 19: K=240ca1cc T1=da7d0331 T2=3923e7d6 | 13a0eb07 8631b46b 3505f1d5 f9e0f547 f9a04ccf 607369d6 dffddfd3 ffa9aa59
+    round 20: K=2de92c6f T1=8126cefa T2=369eaccf | b7c57bc9 13a0eb07 8631b46b 3505f1d5 7b07c441 f9a04ccf 607369d6 dffddfd3
+    round 21: K=4a7484aa T1=5c249d7e T2=3df5c151 | 9a1a5ecf b7c57bc9 13a0eb07 8631b46b 912a8f53 7b07c441 f9a04ccf 607369d6
+    round 22: K=5cb0a9dc T1=977fdc1d T2=0d01f4d8 | a481d0f5 9a1a5ecf b7c57bc9 13a0eb07 1db19088 912a8f53 7b07c441 f9a04ccf
+    round 23: K=76f988da T1=03535479 T2=a04fe16e | a3a335e7 a481d0f5 9a1a5ecf b7c57bc9 16f43f80 1db19088 912a8f53 7b07c441
+    round 24: K=983e5152 T1=952c0542 T2=6d85a3d5 | 02b1a917 a3a335e7 a481d0f5 9a1a5ecf 4cf1810b 16f43f80 1db19088 912a8f53
+    round 25: K=a831c66d T1=44cbff79 T2=f151d5b9 | 361dd532 02b1a917 a3a335e7 a481d0f5 dee65e48 4cf1810b 16f43f80 1db19088
+    round 26: K=b00327c8 T1=c9ddb498 T2=75f3c2b1 | 3fd17749 361dd532 02b1a917 a3a335e7 6e5f858d dee65e48 4cf1810b 16f43f80
+    round 27: K=bf597fc7 T1=cc49f634 T2=e6f27cb9 | b33c72ed 3fd17749 361dd532 02b1a917 6fed2c1b 6e5f858d dee65e48 4cf1810b
+    round 28: K=c6e00bf3 T1=f8688613 T2=4186aafd | 39ef3110 b33c72ed 3fd17749 361dd532 fb1a2f2a 6fed2c1b 6e5f858d dee65e48
+    round 29: K=d5a79147 T1=7c0a5f04 T2=763bb723 | f2461627 39ef3110 b33c72ed 3fd17749 b2283436 fb1a2f2a 6fed2c1b 6e5f858d
+    round 30: K=06ca6351 T1=0e1ace38 T2=0964ba95 | 177f88cd f2461627 39ef3110 b33c72ed 4dec4581 b2283436 fb1a2f2a 6fed2c1b
+    round 31: K=14292967 T1=4ff2f343 T2=31037d97 | 80f670da 177f88cd f2461627 39ef3110 032f6630 4dec4581 b2283436 fb1a2f2a
+    round 32: K=27b70a85 T1=c40a02f1 T2=91a10255 | 55ab0546 80f670da 177f88cd f2461627 fdf93401 032f6630 4dec4581 b2283436
+    round 33: K=2e1b2138 T1=b86d2ef7 T2=294c762d | e1b9a524 55ab0546 80f670da 177f88cd aab3451e fdf93401 032f6630 4dec4581
+    round 34: K=4d2c6dfc T1=466f066c T2=b9991c48 | 000822b4 e1b9a524 55ab0546 80f670da 5dee8f39 aab3451e fdf93401 032f6630
+    round 35: K=53380d13 T1=3b2365c3 T2=76d1fe10 | b1f563d3 000822b4 e1b9a524 55ab0546 bc19d69d 5dee8f39 aab3451e fdf93401
+    round 36: K=650a7354 T1=6908ed9a T2=c928bd4c | 3231aae6 b1f563d3 000822b4 e1b9a524 beb3f2e0 bc19d69d 5dee8f39 aab3451e
+    round 37: K=766a0abb T1=dca330b4 T2=4d4786f2 | 29eab7a6 3231aae6 b1f563d3 000822b4 be5cd5d8 beb3f2e0 bc19d69d 5dee8f39
+    round 38: K=81c2c92e T1=a91f49b9 T2=cf871e01 | 78a667ba 29eab7a6 3231aae6 b1f563d3 a9276c6d be5cd5d8 beb3f2e0 bc19d69d
+    round 39: K=92722c85 T1=001b412c T2=73075ce5 | 73229e11 78a667ba 29eab7a6 3231aae6 b210a4ff a9276c6d be5cd5d8 beb3f2e0
+    round 40: K=a2bfe8a1 T1=c4365632 T2=9fde330e | 64148940 73229e11 78a667ba 29eab7a6 f6680118 b210a4ff a9276c6d be5cd5d8
+    round 41: K=a81a664b T1=63ce8ed9 T2=71499274 | d518214d 64148940 73229e11 78a667ba 8db9467f f6680118 b210a4ff a9276c6d
+    round 42: K=c24b8b70 T1=33a884fa T2=94be2107 | c866a601 d518214d 64148940 73229e11 ac4eecb4 8db9467f f6680118 b210a4ff
+    round 43: K=c76c51a3 T1=92b63482 T2=9ca48ed5 | 2f5ac357 c866a601 d518214d 64148940 05d8d293 ac4eecb4 8db9467f f6680118
+    round 44: K=d192e819 T1=dadb2845 T2=87bd3a03 | 62986248 2f5ac357 c866a601 d518214d 3eefb185 05d8d293 ac4eecb4 8db9467f
+    round 45: K=d6990624 T1=93393672 T2=d5c7101c | 6900468e 62986248 2f5ac357 c866a601 685157bf 3eefb185 05d8d293 ac4eecb4
+    round 46: K=f40e3585 T1=6345eee7 T2=1a41a253 | 7d87913a 6900468e 62986248 2f5ac357 2bac94e8 685157bf 3eefb185 05d8d293
+    round 47: K=106aa070 T1=a2ec45f0 T2=7277238e | 1563697e 7d87913a 6900468e 62986248 d2470947 2bac94e8 685157bf 3eefb185
+    round 48: K=19a4c116 T1=729cd6f0 T2=c010ca4f | 32ada13f 1563697e 7d87913a 6900468e d5353938 d2470947 2bac94e8 685157bf
+    round 49: K=1e376c08 T1=44fdd074 T2=a97da326 | ee7b739a 32ada13f 1563697e 7d87913a adfe1702 d5353938 d2470947 2bac94e8
+    round 50: K=2748774c T1=2d4fdeb9 T2=00f325c2 | 2e43047b ee7b739a 32ada13f 1563697e aad76ff3 adfe1702 d5353938 d2470947
+    round 51: K=34b0bcb5 T1=70d672d2 T2=12c380fa | 8399f3cc 2e43047b ee7b739a 32ada13f 8639dc50 aad76ff3 adfe1702 d5353938
+    round 52: K=391c0cb3 T1=fdf89ae8 T2=87a8c60c | 85a160f4 8399f3cc 2e43047b ee7b739a 30a63c27 8639dc50 aad76ff3 adfe1702
+    round 53: K=4ed8aa4a T1=1b3fca7a T2=2ad1081c | 4610d296 85a160f4 8399f3cc 2e43047b 09bb3e14 30a63c27 8639dc50 aad76ff3
+    round 54: K=5b9cca4f T1=de5aea2a T2=ce0e500f | ac693a39 4610d296 85a160f4 8399f3cc 0c9deea5 09bb3e14 30a63c27 8639dc50
+    round 55: K=682e6ff3 T1=25ca41b4 T2=a2613e2a | c82b7fde ac693a39 4610d296 85a160f4 a9643580 0c9deea5 09bb3e14 30a63c27
+    round 56: K=748f82ee T1=fae7484f T2=ad2d602a | a814a879 c82b7fde ac693a39 4610d296 8088a943 a9643580 0c9deea5 09bb3e14
+    round 57: K=78a5636f T1=73349f78 T2=2392c694 | 96c7660c a814a879 c82b7fde ac693a39 b945720e 8088a943 a9643580 0c9deea5
+    round 58: K=84c87814 T1=7e119e52 T2=9054cc3f | 0e666a91 96c7660c a814a879 c82b7fde 2a7ad88b b945720e 8088a943 a9643580
+    round 59: K=8cc70208 T1=8d749777 T2=1d0217c7 | aa76af3e 0e666a91 96c7660c a814a879 55a01755 2a7ad88b b945720e 8088a943
+    round 60: K=90befffa T1=a6913924 T2=983a70ef | 3ecbaa13 aa76af3e 0e666a91 96c7660c 4ea5e19d 55a01755 2a7ad88b b945720e
+    round 61: K=a4506ceb T1=6d993303 T2=dfe9fa35 | 4d832d38 3ecbaa13 aa76af3e 0e666a91 0460990f 4ea5e19d 55a01755 2a7ad88b
+    round 62: K=bef9a3f7 T1=cdbf07d1 T2=a4d9f59b | 7298fd6c 4d832d38 3ecbaa13 aa76af3e dc257262 0460990f 4ea5e19d 55a01755
+    round 63: K=c67178f2 T1=8ba106ef T2=12bbc78e | 9e5cce7d 7298fd6c 4d832d38 3ecbaa13 3617b62d dc257262 0460990f 4ea5e19d
+  H after block: 0866b4e4 2e00abf1 89f220aa e41b9f4d 872608ac 772adaee 23e472ba aa86aeb6
+------------------------------------------------------------------------------
+  Block 2/2: 2e7c696e7465726e616c3a2f2f64617461626173652f76657269666965647c313736303030303030308000000000000000000000000000000000000000000348
+    W[00] = 2e7c696e
+    W[01] = 7465726e
+    W[02] = 616c3a2f
+    W[03] = 2f646174
+    W[04] = 61626173
+    W[05] = 652f7665
+    W[06] = 72696669
+    W[07] = 65647c31
+    W[08] = 37363030
+    W[09] = 30303030
+    W[10] = 30800000
+    W[11] = 00000000
+    W[12] = 00000000
+    W[13] = 00000000
+    W[14] = 00000000
+    W[15] = 00000348
+    W[16] = edac934e
+    W[17] = 0316f9d8
+    W[18] = 335149ab
+    W[19] = 45ee767f
+    W[20] = 0b45766e
+    W[21] = e0444ad7
+    W[22] = f9cb9d6f
+    W[23] = e99ed462
+    W[24] = 61dc05ad
+    W[25] = 1a79d444
+    W[26] = f8e9e253
+    W[27] = dbf18674
+    W[28] = ada203e8
+    W[29] = ed8da856
+    W[30] = bc1300b6
+    W[31] = 67b44136
+    W[32] = f69be6ea
+    W[33] = a70b35d9
+    W[34] = 0a8216de
+    W[35] = 70f44700
+    W[36] = e4077d36
+    W[37] = 6f6471e7
+    W[38] = 207ceb44
+    W[39] = eea29f57
+    W[40] = f014964f
+    W[41] = 01ee9ef8
+    W[42] = d70511be
+    W[43] = a0b1ae29
+    W[44] = 2262fb2e
+    W[45] = abdc44d2
+    W[46] = 3e246719
+    W[47] = 3527c5bf
+    W[48] = 22c3d0c3
+    W[49] = d16841b3
+    W[50] = 5ce48727
+    W[51] = 6a386314
+    W[52] = 428fdbdd
+    W[53] = a2197be4
+    W[54] = 8207495f
+    W[55] = 487dfb0b
+    W[56] = 66a1972c
+    W[57] = c4eb1643
+    W[58] = 6784cb68
+    W[59] = b3dd3c3e
+    W[60] = 6255eff6
+    W[61] = 941692af
+    W[62] = 5a6144b4
+    W[63] = ad1dcf21
+    round 00: K=428a2f98 T1=77f7ed1a T2=484d1f0d | c0450c27 0866b4e4 2e00abf1 89f220aa 5c138c67 872608ac 772adaee 23e472ba
+    round 01: K=71374491 T1=49098453 T2=8d648b05 | d66e0f58 c0450c27 0866b4e4 2e00abf1 d2fba4fd 5c138c67 872608ac 772adaee
+    round 02: K=b5c0fbcf T1=f8936c5f T2=b7c66063 | b059ccc2 d66e0f58 c0450c27 0866b4e4 26941850 d2fba4fd 5c138c67 872608ac
+    round 03: K=e9b5dba5 T1=fb66752d T2=7d7e0781 | 78e47cae b059ccc2 d66e0f58 c0450c27 03cd2a11 26941850 d2fba4fd 5c138c67
+    round 04: K=3956c25b T1=aa3d82bd T2=db24aeb5 | 85623172 78e47cae b059ccc2 d66e0f58 6a828ee4 03cd2a11 26941850 d2fba4fd
+    round 05: K=59f111f1 T1=a5106fc2 T2=5269ea3a | f77a59fc 85623172 78e47cae b059ccc2 7b7e7f1a 6a828ee4 03cd2a11 26941850
+    round 06: K=923f82a4 T1=cb5d2a6c T2=10c1586e | dc1e82da f77a59fc 85623172 78e47cae 7bb6f72e 7b7e7f1a 6a828ee4 03cd2a11
+    round 07: K=ab1c5ed5 T1=16debf20 T2=b1543d2c | c832fc4c dc1e82da f77a59fc 85623172 8fc33bce 7bb6f72e 7b7e7f1a 6a828ee4
+    round 08: K=d807aa98 T1=97f1f499 T2=f7d6a680 | 8fc89b19 c832fc4c dc1e82da f77a59fc 1d54260b 8fc33bce 7bb6f72e 7b7e7f1a
+    round 09: K=12835b01 T1=751afd0b T2=656cd915 | da87d620 8fc89b19 c832fc4c dc1e82da 6c955707 1d54260b 8fc33bce 7bb6f72e
+    round 10: K=243185be T1=17b2eff7 T2=638280e4 | 7b3570db da87d620 8fc89b19 c832fc4c f3d172d1 6c955707 1d54260b 8fc33bce
+    round 11: K=550c7dc3 T1=46ad66b8 T2=695bba8a | b0092142 7b3570db da87d620 8fc89b19 0ee06304 f3d172d1 6c955707 1d54260b
+    round 12: K=72be5d74 T1=f373d909 T2=7c98331b | 700c0c24 b0092142 7b3570db da87d620 833c7422 0ee06304 f3d172d1 6c955707
+    round 13: K=80deb1fe T1=f0bbf2f5 T2=bd1d32eb | add925e0 700c0c24 b0092142 7b3570db cb43c915 833c7422 0ee06304 f3d172d1
+    round 14: K=9bdc06a7 T1=ebbec930 T2=10edca66 | fcac9396 add925e0 700c0c24 b0092142 66f43a0b cb43c915 833c7422 0ee06304
+    round 15: K=c19bf174 T1=aaaeafbd T2=8e5ea017 | 390d4fd4 fcac9396 add925e0 700c0c24 5ab7d0ff 66f43a0b cb43c915 833c7422
+    round 16: K=e49b69c1 T1=d2e28050 T2=036ad34f | d64d539f 390d4fd4 fcac9396 add925e0 42ee8c74 5ab7d0ff 66f43a0b cb43c915
+    round 17: K=efbe4786 T1=4d959ab3 T2=5830ed6a | a5c6881d d64d539f 390d4fd4 fcac9396 fb6ec093 42ee8c74 5ab7d0ff 66f43a0b
+    round 18: K=0fc19dc6 T1=d7f9511f T2=e90a4641 | c1039760 a5c6881d d64d539f 390d4fd4 d4a5e4b5 fb6ec093 42ee8c74 5ab7d0ff
+    round 19: K=240ca1cc T1=aa3c0bdf T2=4a6301dd | f49f0dbc c1039760 a5c6881d d64d539f e3495bb3 d4a5e4b5 fb6ec093 42ee8c74
+    round 20: K=2de92c6f T1=71a185b6 T2=127e2181 | 841fa737 f49f0dbc c1039760 a5c6881d 47eed955 e3495bb3 d4a5e4b5 fb6ec093
+    round 21: K=4a7484aa T1=824cf9e2 T2=6a469e54 | ec939836 841fa737 f49f0dbc c1039760 281381ff 47eed955 e3495bb3 d4a5e4b5
+    round 22: K=5cb0a9dc T1=b8f2bb38 T2=1992e659 | d285a191 ec939836 841fa737 f49f0dbc 79f65298 281381ff 47eed955 e3495bb3
+    round 23: K=76f988da T1=3bbdee88 T2=33415c3a | 6eff4ac2 d285a191 ec939836 841fa737 305cfc44 79f65298 281381ff 47eed955
+    round 24: K=983e5152 T1=3099dc85 T2=1f1f3583 | 4fb91208 6eff4ac2 d285a191 ec939836 b4b983bc 305cfc44 79f65298 281381ff
+    round 25: K=a831c66d T1=3da39c18 T2=b6a11af4 | f444b70c 4fb91208 6eff4ac2 d285a191 2a37344e b4b983bc 305cfc44 79f65298
+    round 26: K=b00327c8 T1=fe54e1e1 T2=06a7ce3f | 04fcb020 f444b70c 4fb91208 6eff4ac2 d0da8372 2a37344e b4b983bc 305cfc44
+    round 27: K=bf597fc7 T1=b833cb82 T2=b7fc3e06 | 70300988 04fcb020 f444b70c 4fb91208 27331644 d0da8372 2a37344e b4b983bc
+    round 28: K=c6e00bf3 T1=72e4be09 T2=04de532a | 77c31133 70300988 04fcb020 f444b70c c29dd011 27331644 d0da8372 2a37344e
+    round 29: K=d5a79147 T1=0b99ad68 T2=cd1fc8ab | d8b97613 77c31133 70300988 04fcb020 ffde6474 c29dd011 27331644 d0da8372
+    round 30: K=06ca6351 T1=08c7f1ab T2=1419e840 | 1ce1d9eb d8b97613 77c31133 70300988 0dc4a1cb ffde6474 c29dd011 27331644
+    round 31: K=14292967 T1=69f440c6 T2=ebe88e3a | 55dccf00 1ce1d9eb d8b97613 77c31133 da244a4e 0dc4a1cb ffde6474 c29dd011
+    round 32: K=27b70a85 T1=6f65d8c7 T2=7b437b74 | eaa9543b 55dccf00 1ce1d9eb d8b97613 e728e9fa da244a4e 0dc4a1cb ffde6474
+    round 33: K=2e1b2138 T1=e09dbf99 T2=5b0fcd19 | 3bad8cb2 eaa9543b 55dccf00 1ce1d9eb b95735ac e728e9fa da244a4e 0dc4a1cb
+    round 34: K=4d2c6dfc T1=f57c32fb T2=d8f642e0 | ce7275db 3bad8cb2 eaa9543b 55dccf00 125e0ce6 b95735ac e728e9fa da244a4e
+    round 35: K=53380d13 T1=bf54c518 T2=7f3ed697 | 3e939baf ce7275db 3bad8cb2 eaa9543b 15319418 125e0ce6 b95735ac e728e9fa
+    round 36: K=650a7354 T1=642d6c90 T2=9b674c48 | ff94b8d8 3e939baf ce7275db 3bad8cb2 4ed6c0cb 15319418 125e0ce6 b95735ac
+    round 37: K=766a0abb T1=127122f6 T2=aa546b48 | bcc58e3e ff94b8d8 3e939baf ce7275db 4e1eafa8 4ed6c0cb 15319418 125e0ce6
+    round 38: K=81c2c92e T1=6f3bbf3c T2=87921a0e | f6cdd94a bcc58e3e ff94b8d8 3e939baf 3dae3517 4e1eafa8 4ed6c0cb 15319418
+    round 39: K=92722c85 T1=0db0cc48 T2=3f478441 | 4cf85089 f6cdd94a bcc58e3e ff94b8d8 4c4467f7 3dae3517 4e1eafa8 4ed6c0cb
+    round 40: K=a2bfe8a1 T1=f1b54f8f T2=33042edd | 24b97e6c 4cf85089 f6cdd94a bcc58e3e f14a0867 4c4467f7 3dae3517 4e1eafa8
+    round 41: K=a81a664b T1=7b4b1cfa T2=84b0230a | fffb4004 24b97e6c 4cf85089 f6cdd94a 3810ab38 f14a0867 4c4467f7 3dae3517
+    round 42: K=c24b8b70 T1=daf5fbd1 T2=3fd28c30 | 1ac88801 fffb4004 24b97e6c 4cf85089 d1c3d51b 3810ab38 f14a0867 4c4467f7
+    round 43: K=c76c51a3 T1=1242ac05 T2=63943833 | 75d6e438 1ac88801 fffb4004 24b97e6c 5f3afc8e d1c3d51b 3810ab38 f14a0867
+    round 44: K=d192e819 T1=8c0c0e6a T2=e701b66e | 730dc4d8 75d6e438 1ac88801 fffb4004 b0c58cd6 5f3afc8e d1c3d51b 3810ab38
+    round 45: K=d6990624 T1=ae5c3997 T2=80e04cac | 2f3c8643 730dc4d8 75d6e438 1ac88801 ae57799b b0c58cd6 5f3afc8e d1c3d51b
+    round 46: K=f40e3585 T1=6bd4592d T2=82ec1920 | eec0724d 2f3c8643 730dc4d8 75d6e438 869ce12e ae57799b b0c58cd6 5f3afc8e
+    round 47: K=106aa070 T1=2cdd07f2 T2=57232374 | 84002b66 eec0724d 2f3c8643 730dc4d8 a2b3ec2a 869ce12e ae57799b b0c58cd6
+    round 48: K=19a4c116 T1=f22b9d06 T2=a899d30f | 9ac57015 84002b66 eec0724d 2f3c8643 653961de a2b3ec2a 869ce12e ae57799b
+    round 49: K=1e376c08 T1=1f95b519 T2=829e4e8a | a23403a3 9ac57015 84002b66 eec0724d 4ed23b5c 653961de a2b3ec2a 869ce12e
+    round 50: K=2748774c T1=62ab01ac T2=a7a2c2e7 | 0a4dc493 a23403a3 9ac57015 84002b66 516b73f9 4ed23b5c 653961de a2b3ec2a
+    round 51: K=34b0bcb5 T1=d5c5bb5a T2=5b5eaff6 | 31246b50 0a4dc493 a23403a3 9ac57015 59c5e6c0 516b73f9 4ed23b5c 653961de
+    round 52: K=391c0cb3 T1=73d81555 T2=e98a16c6 | 5d622c1b 31246b50 0a4dc493 a23403a3 0e9d856a 59c5e6c0 516b73f9 4ed23b5c
+    round 53: K=4ed8aa4a T1=e56568fd T2=58967975 | 3dfbe272 5d622c1b 31246b50 0a4dc493 87996ca0 0e9d856a 59c5e6c0 516b73f9
+    round 54: K=5b9cca4f T1=68a5d4e3 T2=b0c94a06 | 196f1ee9 3dfbe272 5d622c1b 31246b50 72f39976 87996ca0 0e9d856a 59c5e6c0
+    round 55: K=682e6ff3 T1=a7d88915 T2=2ad3d722 | d2ac6037 196f1ee9 3dfbe272 5d622c1b d8fcf465 72f39976 87996ca0 0e9d856a
+    round 56: K=748f82ee T1=a763170b T2=5e84b497 | 05e7cba2 d2ac6037 196f1ee9 3dfbe272 04c54326 d8fcf465 72f39976 87996ca0
+    round 57: K=78a5636f T1=d692dd6c T2=5536a064 | 2bc97dd0 05e7cba2 d2ac6037 196f1ee9 148ebfde 04c54326 d8fcf465 72f39976
+    round 58: K=84c87814 T1=f104643b T2=c571ab42 | b6760f7d 2bc97dd0 05e7cba2 d2ac6037 0a738324 148ebfde 04c54326 d8fcf465
+    round 59: K=8cc70208 T1=eb91082a T2=f63516a6 | e1c61ed0 b6760f7d 2bc97dd0 05e7cba2 be3d6861 0a738324 148ebfde 04c54326
+    round 60: K=90befffa T1=9708cda7 T2=7a53e9d3 | 115cb77a e1c61ed0 b6760f7d 2bc97dd0 9cf09949 be3d6861 0a738324 148ebfde
+    round 61: K=a4506ceb T1=6235c295 T2=feb06ef6 | 60e6318b 115cb77a e1c61ed0 b6760f7d 8dff4065 9cf09949 be3d6861 0a738324
+    round 62: K=bef9a3f7 T1=47e5043f T2=2e6adeaa | 764fe2e9 60e6318b 115cb77a e1c61ed0 fe5b13bc 8dff4065 9cf09949 be3d6861
+    round 63: K=c67178f2 T1=68b7b22c T2=e5a2a307 | 4e5a5533 764fe2e9 60e6318b 115cb77a 4a7dd0fc fe5b13bc 8dff4065 9cf09949
+  H after block: 56c10a17 a4508eda ead85235 f57856c7 d1a3d9a8 7585eeaa b1e3b31f 477747ff
+  DIGEST [PLAIN SHA-256 of original message] = 56c10a17a4508edaead85235f57856c7d1a3d9a87585eeaab1e3b31f477747ff
+
+##############################################################################
+SUMMARY AND CROSS-CHECK AGAINST PYTHON'S LIBRARY
+  HMAC original : mine=88742b490c65a83ef6b73f88bb8c7cd5aac38bcc44a28f14173ada07d1c21944  library=88742b490c65a83ef6b73f88bb8c7cd5aac38bcc44a28f14173ada07d1c21944  match=True
+  SHA256 original: mine=56c10a17a4508edaead85235f57856c7d1a3d9a87585eeaab1e3b31f477747ff  library=56c10a17a4508edaead85235f57856c7d1a3d9a87585eeaab1e3b31f477747ff  match=True
+  HMAC tampered : mine=a3409b1666b6cd77a326f8a4bb9a7199a57b440ecac11deabd2c633101479017  library=a3409b1666b6cd77a326f8a4bb9a7199a57b440ecac11deabd2c633101479017  match=True
+  SHA256 tampered: mine=9cd53d3de8545e6aa6f1231ba2ab43b83f7c047098a557756dbd99fd3699f202  library=9cd53d3de8545e6aa6f1231ba2ab43b83f7c047098a557756dbd99fd3699f202  match=True
