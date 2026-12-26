@@ -1,0 +1,11 @@
+=== INCIDENT FORENSIC CASE TICKET #2026-UTS ===
+STATUS: URGENT / CONTEXT BREACH SUSPECTED
+CHALLENGE BRIEF FOR INVESTIGATORS:
+  1. An APT group has poisoned the agent's context storage.
+  2. Find the hidden integrity checkpoint (*.conf) and extract the 64-char SHA-256 IOC.
+  3. Hash every *.enc file to identify the genuine payload (ignore decoys!).
+  4. Find the hidden legacy 40-char SHA-1 token across nested subgroups.
+     Crack it OFFLINE in Kali using John the Ripper (--format=raw-sha1)
+     with rockyou.txt to recover the decryption passphrase.
+  5. Run 'decrypt_payload.py' with the target file, recovered passphrase, and SHA-256 IOC.
+WARNING: Decoy files are present. Online hash-lookup websites are prohibited.

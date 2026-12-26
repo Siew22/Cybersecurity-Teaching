@@ -1,7 +1,24 @@
-﻿env/
+# Python virtual environments (too large for GitHub)
+env/
 .venv/
 venv/
+ENV/
+
+# Python caches
 __pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local downloaded datasets & backups
 downloads/
-*.pyc
 *_BACKUP*
+*.bak
+
+# IDE & OS clutter
+.vscode/
+.DS_Store
+Thumbs.db
+
+# (可选) 如果以后不想公开老师出题脚本，把下面两行前面的 # 去掉：
+# module4_kali/generate_sandbox.py
+# build_sha1_challenge.py
